@@ -529,7 +529,7 @@
     <section class="step" data-step="2" aria-labelledby="step2-title">
       <p class="step__index">STEP 2</p>
       <h2 class="serif" id="step2-title" tabindex="-1">メールアドレス</h2>
-      <p class="step__lede">鑑定書PDFのお届け先です。確認のため、もう一度ご入力ください。</p>
+      <p class="step__lede">ご注文者様のメールアドレスとご注文番号をご入力ください。照合の確認がとれてから、鑑定書の作成を開始いたします。</p>
 
       <div class="field" data-field="email">
         <label class="field__label" for="email">メールアドレス<span class="req">必須</span></label>
@@ -544,9 +544,10 @@
       </div>
 
       <div class="field" data-field="order">
-        <label class="field__label" for="order">ご注文番号<span class="opt">任意</span></label>
+        <label class="field__label" for="order">ご注文番号<span class="req">必須</span></label>
         <input id="order" name="order" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="例）12345678" />
-        <p class="field__hint">ご購入時にお知らせした番号があればご入力ください。空欄のままでも、メールアドレスで照合いたします。</p>
+        <p class="field__hint">ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>BOOTHのご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。</p>
+        <p class="field__error" role="alert"></p>
       </div>
 
       <div class="note">
@@ -747,7 +748,7 @@
     <div class="done">
       <div class="done__mark serif" aria-hidden="true">了</div>
       <h2 class="serif" id="done-title" tabindex="-1">ご入力ありがとうございました</h2>
-      <p>24時間以内に鑑定書PDFをメールでお送りいたします。</p>
+      <p>ご注文内容の確認がとれしだい、24時間以内に鑑定書PDFをメールでお送りいたします。</p>
       <p>メールが届かない場合は、迷惑メールフォルダをご確認のうえ、<span id="inquiryText">お問い合わせ先</span>までご連絡ください。</p>
 
       <div class="done__box">
@@ -941,6 +942,7 @@
     if (step === 2) {
       clearErrors("email");
       clearErrors("emailConfirm");
+      clearErrors("order");
       var mail = val("email").trim();
       if (!mail) { showErrors("email", ["メールアドレスをご入力ください。"]); ok = false; }
       else if (!EMAIL_RE.test(mail)) { showErrors("email", ["メールアドレスの形式をご確認ください。"]); ok = false; }
@@ -948,6 +950,8 @@
       var confirm = val("emailConfirm").trim();
       if (!confirm) { showErrors("emailConfirm", ["確認のため、もう一度ご入力ください。"]); ok = false; }
       else if (mail && confirm !== mail) { showErrors("emailConfirm", ["メールアドレスが一致しません。"]); ok = false; }
+
+      if (!val("order").trim()) { showErrors("order", ["ご注文番号をご入力ください。"]); ok = false; }
     }
 
     if (step === 3) {
@@ -1094,9 +1098,7 @@
     if (!val("city").trim()) {
       rows[5].sub = "市区町村未入力：都道府県庁所在地の経度で補正";
     }
-    if (val("order").trim()) {
-      rows.splice(2, 0, { key: "order", label: "ご注文番号", value: val("order").trim(), step: 2 });
-    }
+    rows.splice(2, 0, { key: "order", label: "ご注文番号", value: val("order").trim(), step: 2 });
 
     var html = rows.map(function (r) {
       return '<div class="summary__row">' +
@@ -1235,7 +1237,7 @@
       botcheck: false,
       "お名前": payload.name,
       "メールアドレス": payload.email,
-      "ご注文番号": payload.order_number || "（未入力）",
+      "ご注文番号": payload.order_number,
       "性別": gender,
       "生年月日": birthDate,
       "出生時刻": birthTime,
