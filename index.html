@@ -546,7 +546,7 @@
       <div class="field" data-field="order">
         <label class="field__label" for="order">ご注文番号<span class="req">必須</span></label>
         <input id="order" name="order" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="例）12345678" />
-        <p class="field__hint">ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>BOOTHのご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。</p>
+        <p class="field__hint" id="orderChannelHint">ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>BOOTHのご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。</p>
         <p class="field__error" role="alert"></p>
       </div>
 
@@ -838,9 +838,11 @@
     var ch = currentChannel();
     var textEl = $("consentRefundText");
     var noteEl = $("refundChannelNote");
+    var orderEl = $("orderChannelHint");
     if (ch === "dodo") {
       if (textEl) textEl.textContent = "ご購入から7日以内のご連絡で全額返金いたします（Dodo Payments の販売ページの返金ポリシーに従います）";
       if (noteEl) noteEl.textContent = "Dodo Payments でのご購入には、販売ページに記載の返金・キャンセルポリシー（ご購入から7日以内のご連絡で全額返金）が適用されます。";
+      if (orderEl) orderEl.innerHTML = "ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>Dodo Payments のご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。";
     } else if (ch === "booth") {
       if (textEl) textEl.textContent = "作成開始後の返金は原則としてお受けできません";
       if (noteEl) noteEl.textContent = "BOOTH でのご購入には、BOOTH の商品ページに記載の返金ポリシー（作成開始前は全額返金、作成開始後およびお届け後の返金はお受けできません）が適用されます。";
