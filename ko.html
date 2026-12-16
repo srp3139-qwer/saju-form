@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근거사주연구소 | 보고서 입력 폼</title>
+<style>
+body{margin:0;background:#F5F2EB;color:#2b2b26;font-family:'Noto Sans KR',sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:serif;color:#2C4A3E;font-size:26px;text-align:center}
+.sub{text-align:center;color:#55554b;line-height:1.8}
+.card{background:#fffdf8;border:1px solid #ddd3bd;border-radius:14px;padding:22px;margin:18px 0}
+label{display:block;font-weight:700;color:#2C4A3E;margin:16px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #ccc3aa;border-radius:10px;background:#fff}
+.hint{font-size:13px;color:#8a8574;line-height:1.7}
+button{width:100%;padding:16px;font-size:17px;border:0;border-radius:12px;background:#2C4A3E;color:#F5F2EB;cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.7}
+.chk input{width:auto;margin-top:5px}
+.error{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fbeceb;color:#8a2f27;font-size:14px;line-height:1.7;text-align:center}
+.done{display:none;background:#fffdf8;border:1px solid #ddd3bd;border-radius:14px;padding:26px 22px;margin:18px 0;text-align:center}
+.done h2{font-family:serif;color:#2C4A3E;font-size:22px;margin:0 0 14px}
+.done p{color:#4a4a40;line-height:1.9;margin:10px 0;font-size:15px}
+.done .mark{font-size:30px;color:#2C4A3E;margin-bottom:6px}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style></head><body><div class="wrap">
+<h1>근거사주연구소</h1>
+<p class="sub">프리미엄 사주 보고서 입력 폼<br>입력하신 정보로 명식을 계산해, 24시간 이내에 이메일로 보내드립니다.</p>
+
+<div class="done" id="doneScreen" role="status" aria-live="polite">
+  <div class="mark">✓</div>
+  <h2>접수되었습니다</h2>
+  <p>입력하신 정보로 명식을 계산해 <strong>24시간 이내에 이메일로</strong> 보내드립니다.</p>
+  <p>메일이 보이지 않으면 스팸함도 함께 확인해 주세요.<br>문의: <a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+</div>
+
+<form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="99d5b542-9498-4472-8f0f-9a806759db1d">
+<input type="hidden" name="subject" value="[근거사주연구소] 새 주문 입력">
+<input type="hidden" name="from_name" value="근거사주연구소">
+<input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
+<div class="card">
+<label for="order_number">주문번호 또는 당근 닉네임 (필수)</label><input id="order_number" name="order_number" required placeholder="당근 채팅에 쓰신 닉네임" autocomplete="off">
+<p class="hint">당근 채팅으로 결제하셨다면 채팅에 쓰신 닉네임을 적어 주세요. 결제 확인 후 제작을 시작합니다.</p>
+<label for="name">이름 (보고서에 적을 이름)</label><input id="name" name="name" required autocomplete="name">
+<label for="email">이메일 (보고서 받을 주소)</label><input id="email" type="email" name="email" required autocomplete="email">
+<label for="gender">성별 (대운 계산용, 선택)</label>
+<select id="gender" name="gender"><option value="">선택 안 함</option><option value="female">여성</option><option value="male">남성</option></select>
+<label for="calendar">생년월일 구분</label>
+<select id="calendar" name="calendar"><option value="gregorian">양력</option><option value="korean_lunar">음력</option></select>
+<label for="birth_date">생년월일</label><input id="birth_date" type="date" name="birth_date" required>
+<label for="leap_month">윤달 여부 (음력인 경우)</label>
+<select id="leap_month" name="leap_month"><option value="no">윤달 아님</option><option value="yes">윤달</option></select>
+<label for="birth_time">출생 시각</label><input id="birth_time" type="time" name="birth_time">
+<p class="hint">시각을 모르시면 비워 두세요. 시주를 제외한 삼주로 작성해 드립니다.</p>
+<label for="place">출생지 (가장 가까운 도시)</label>
+<select id="place" name="place" required>
+<option value="seoul">서울</option>
+<option value="busan">부산</option>
+<option value="incheon">인천</option>
+<option value="daegu">대구</option>
+<option value="daejeon">대전</option>
+<option value="gwangju">광주</option>
+<option value="ulsan">울산</option>
+<option value="suwon">수원</option>
+<option value="seongnam">성남</option>
+<option value="goyang">고양</option>
+<option value="yongin">용인</option>
+<option value="bucheon">부천</option>
+<option value="ansan">안산</option>
+<option value="anyang">안양</option>
+<option value="namyangju">남양주</option>
+<option value="hwaseong">화성</option>
+<option value="cheongju">청주</option>
+<option value="cheonan">천안</option>
+<option value="jeonju">전주</option>
+<option value="pohang">포항</option>
+<option value="changwon">창원</option>
+<option value="gimhae">김해</option>
+<option value="jeju">제주</option>
+<option value="gangneung">강릉</option>
+<option value="chuncheon">춘천</option>
+<option value="wonju">원주</option>
+<option value="mokpo">목포</option>
+<option value="yeosu">여수</option>
+<option value="gyeongju">경주</option>
+<option value="andong">안동</option>
+</select>
+<p class="hint">목록에 없으면 가장 가까운 도시를 골라 주세요. 경도 보정에만 사용합니다.</p>
+</div>
+<div class="card">
+<div class="chk"><input id="consent_privacy" type="checkbox" name="consent_privacy" required><label for="consent_privacy" style="margin:0;font-weight:400;color:#2b2b26">개인정보 수집·이용에 동의합니다. 입력 정보는 보고서 작성에만 사용하며, 발송 후 30일 이내에 삭제합니다.</label></div>
+<div class="chk"><input id="consent_scope" type="checkbox" name="consent_scope" required><label for="consent_scope" style="margin:0;font-weight:400;color:#2b2b26">본 보고서는 전통 명리학 관점의 자료로, 결과를 보장하지 않음을 이해했습니다. 글 작성에 AI의 도움을 받아 검수 후 발송합니다.</label></div>
+<div class="chk"><input id="consent_refund" type="checkbox" name="consent_refund" required><label for="consent_refund" style="margin:0;font-weight:400;color:#2b2b26">개인 맞춤 제작 상품으로, 제작 시작 후에는 환불이 어려울 수 있음에 동의합니다. (파일 결함 시 재발송)</label></div>
+</div>
+<button type="submit" id="submitBtn">입력 완료하고 제출하기</button>
+<p class="error" id="submitError" role="alert"></p>
+<p class="hint" style="text-align:center">문의: srp21@naver.com</p>
+</form>
+</div>
+<script>
+(function () {
+  var CONFIG = {
+    endpoint: "https://api.web3forms.com/submit",
+    accessKey: "99d5b542-9498-4472-8f0f-9a806759db1d",
+    subjectPrefix: "[근거사주연구소] 새 주문",
+    fromName: "근거사주연구소",
+    inquiryEmail: "srp21@naver.com",
+    formVersion: "2026-12-16-ko"
+  };
+
+  var form = document.getElementById("orderForm");
+  var btn = document.getElementById("submitBtn");
+  var errBox = document.getElementById("submitError");
+  var done = document.getElementById("doneScreen");
+  var submitting = false;
+
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+  function pad(n) { return ("0" + n).slice(-2); }
+  function placeLabel() {
+    var sel = document.getElementById("place");
+    return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
+  }
+  function nowKST(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) + " (한국시간)";
+    } catch (e) { return iso; }
+  }
+
+  function buildPayload() {
+    var genderText = val("gender") === "female" ? "여성" : val("gender") === "male" ? "남성" : "(선택 안 함)";
+    var calendar = val("calendar") === "korean_lunar" ? "음력" : "양력";
+    var leap = calendar === "음력" ? (val("leap_month") === "yes" ? "윤달" : "윤달 아님") : "-";
+    var time = val("birth_time");
+    var submitted = new Date().toISOString();
+    var place = placeLabel();
+
+    var summary = {
+      form_version: CONFIG.formVersion,
+      submitted_at: submitted,
+      order_number: val("order_number").trim(),
+      name: val("name").trim(),
+      email: val("email").trim(),
+      gender: val("gender"),
+      calendar: val("calendar"),
+      birth_date: val("birth_date"),
+      leap_month: val("leap_month"),
+      birth_time: time || null,
+      birth_time_unknown: !time,
+      place: val("place"),
+      place_label: place,
+      consents: {
+        privacy_deletion_30days: !!document.getElementById("consent_privacy").checked,
+        interpretation_scope: !!document.getElementById("consent_scope").checked,
+        no_refund_after_start: !!document.getElementById("consent_refund").checked
+      },
+      meta: { locale: navigator.language || "", referrer: document.referrer || "" }
+    };
+
+    var web3 = {
+      access_key: CONFIG.accessKey,
+      subject: CONFIG.subjectPrefix + " — " + summary.name,
+      from_name: CONFIG.fromName,
+      email: summary.email,
+      botcheck: false,
+      "주문 구분": summary.order_number,
+      "이름": summary.name,
+      "이메일": summary.email,
+      "성별": genderText,
+      "양력/음력": calendar,
+      "생년월일": summary.birth_date,
+      "윤달": leap,
+      "출생시각": time ? (time.split(":")[0] + "시 " + time.split(":")[1] + "분") : "모름 (시주 제외하고 작성)",
+      "출생지": place,
+      "동의": "개인정보 30일 내 삭제: " + (summary.consents.privacy_deletion_30days ? "동의" : "미동의")
+        + " / 결과 미보장·AI 활용 고지: " + (summary.consents.interpretation_scope ? "동의" : "미동의")
+        + " / 제작 시작 후 환불 불가: " + (summary.consents.no_refund_after_start ? "동의" : "미동의"),
+      "접수 시각": nowKST(submitted),
+      "폼 버전": summary.form_version,
+      "입력 데이터(JSON)": JSON.stringify(summary)
+    };
+    return { summary: summary, web3: web3 };
+  }
+
+  function finish() {
+    form.style.display = "none";
+    done.style.display = "block";
+    window.scrollTo(0, 0);
+    try { var h = done.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } catch (e) {}
+  }
+
+  function fail(message) {
+    errBox.textContent = message || "제출하지 못했습니다. 통신 환경을 확인하신 뒤 다시 한 번 시도해 주세요.";
+    errBox.style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "입력 완료하고 제출하기";
+  }
+
+  form.addEventListener("submit", function (e) {
+    if (!form.checkValidity()) { return; } /* 브라우저 기본 검증 안내에 맡김 */
+    e.preventDefault();
+    if (submitting) return;
+
+    var built = buildPayload();
+    if (document.querySelector('input[name="botcheck"]').checked) { finish(); return; } /* 스팸 봇 */
+
+    submitting = true;
+    btn.disabled = true;
+    btn.textContent = "보내는 중…";
+    errBox.style.display = "none";
+
+    fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(built.web3)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok || !data || data.success !== true) {
+          var detail = (data && data.message) || ("HTTP " + res.status);
+          throw new Error(detail);
+        }
+      });
+    }).then(function () {
+      finish();
+    }).catch(function (err) {
+      if (window.console && console.error) console.error("submit failed:", err);
+      fail();
+    }).then(function () {
+      submitting = false;
+    });
+  });
+})();
+</script>
+</body></html>
