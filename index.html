@@ -1381,6 +1381,7 @@
           var box = wrap.querySelector(".field__error");
           if (box) box.innerHTML = "";
         }
+        el.removeAttribute("aria-invalid");
       });
       el.addEventListener("change", function () {
         var wrap = el.closest(".field");
