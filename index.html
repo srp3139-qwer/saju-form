@@ -703,9 +703,10 @@
           </label>
           <label class="check" data-consent="refund">
             <input type="checkbox" id="consentRefund" name="consentRefund" />
-            <span class="check__text">作成開始後の返金は原則としてお受けできません</span>
+            <span class="check__text" id="consentRefundText">作成開始後の返金は原則としてお受けできません</span>
           </label>
         </div>
+        <p class="field__hint" id="refundChannelNote">返金・キャンセルの条件は、ご購入の販売チャネル（BOOTH / Dodo Payments など）ごとに定められており、各販売ページの返金ポリシーに従います。</p>
         <p class="field__error" role="alert"></p>
       </div>
     </section>
@@ -793,6 +794,8 @@
     inquiryEmail: "srp21@naver.com",
     /* 注文番号の自動入力に使うURLパラメータ（例：?order=12345678） */
     orderParam: "order",
+    /* 購入チャネル判定に使うURLパラメータ（例：?channel=dodo） */
+    channelParam: "channel",
     formVersion: "2026-12-16"
   };
 
@@ -817,6 +820,34 @@
   function $(id) { return document.getElementById(id); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function val(id) { return ($(id) && $(id).value) || ""; }
+
+  /* 購入チャネル（?channel=booth / ?channel=dodo など）。未指定は空文字。 */
+  function currentChannel() {
+    try {
+      return (new URLSearchParams(window.location.search).get(CONFIG.channelParam) || "").trim().toLowerCase();
+    } catch (e) { return ""; }
+  }
+  function channelLabel() {
+    var ch = currentChannel();
+    if (ch === "dodo") return "Dodo Payments";
+    if (ch === "booth") return "BOOTH";
+    return "未指定";
+  }
+  /* 返金・キャンセル条項を購入チャネルに合わせて切り替える（既定はBOOTHの記載のまま） */
+  function applyChannelCopy() {
+    var ch = currentChannel();
+    var textEl = $("consentRefundText");
+    var noteEl = $("refundChannelNote");
+    if (ch === "dodo") {
+      if (textEl) textEl.textContent = "ご購入から7日以内のご連絡で全額返金いたします（Dodo Payments の販売ページの返金ポリシーに従います）";
+      if (noteEl) noteEl.textContent = "Dodo Payments でのご購入には、販売ページに記載の返金・キャンセルポリシー（ご購入から7日以内のご連絡で全額返金）が適用されます。";
+    } else if (ch === "booth") {
+      if (textEl) textEl.textContent = "作成開始後の返金は原則としてお受けできません";
+      if (noteEl) noteEl.textContent = "BOOTH でのご購入には、BOOTH の商品ページに記載の返金ポリシー（作成開始前は全額返金、作成開始後およびお届け後の返金はお受けできません）が適用されます。";
+    } else {
+      if (noteEl) noteEl.textContent = "返金・キャンセルの条件は、ご購入の販売チャネル（BOOTH / Dodo Payments など）ごとに定められており、各販売ページの返金ポリシーに従います。";
+    }
+  }
 
   function options(select, list, placeholder) {
     var html = "";
@@ -994,7 +1025,7 @@
       var boxes = [
         { id: "consentPrivacy", label: "個人情報の取り扱い" },
         { id: "consentInterpretation", label: "鑑定の範囲（結果を保証しないこと）" },
-        { id: "consentRefund", label: "作成開始後の返金について" }
+        { id: "consentRefund", label: currentChannel() === "dodo" ? "返金・キャンセルについて（Dodo Payments）" : "作成開始後の返金について" }
       ];
       boxes.forEach(function (b) {
         if (!$(b.id).checked) {
@@ -1182,10 +1213,12 @@
         longitude_source: val("city").trim() ? "city" : "prefecture_capital"
       },
       order_number: val("order").trim(),
+      purchase_channel: currentChannel() || "unspecified",
       consents: {
         privacy_deletion_30days: $("consentPrivacy").checked,
         interpretation_scope: $("consentInterpretation").checked,
-        no_refund_after_start: $("consentRefund").checked
+        no_refund_after_start: $("consentRefund").checked,
+        refund_policy_agreed: $("consentRefund").checked
       },
       flags: {
         shichen_boundary_20min: nearShichenBoundary(),
@@ -1226,7 +1259,7 @@
     var consentText = [
       "個人情報の取り扱い（30日以内削除）: " + (consents.privacy_deletion_30days ? "同意" : "未同意"),
       "鑑定の範囲（結果を保証しない）: " + (consents.interpretation_scope ? "同意" : "未同意"),
-      "作成開始後の返金について: " + (consents.no_refund_after_start ? "同意" : "未同意")
+      (currentChannel() === "dodo" ? "返金・キャンセルについて（Dodo Payments）: " : "作成開始後の返金について: ") + (consents.refund_policy_agreed ? "同意" : "未同意")
     ].join(" / ");
 
     return {
@@ -1238,6 +1271,7 @@
       "お名前": payload.name,
       "メールアドレス": payload.email,
       "ご注文番号": payload.order_number,
+      "購入チャネル": channelLabel(),
       "性別": gender,
       "生年月日": birthDate,
       "出生時刻": birthTime,
@@ -1395,6 +1429,9 @@
       var order = params.get(CONFIG.orderParam);
       if (order) $("order").value = order;
     } catch (e) { /* noop */ }
+
+    /* 購入チャネル別の返金・キャンセル条項（?channel=dodo など） */
+    applyChannelCopy();
   }
 
   function init() {

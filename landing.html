@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#F5F2EB" />
+<title>四柱推命 プレミアム鑑定書 2027｜命式の根拠をたどる、あなただけの全26ページ</title>
+<meta name="description" content="生年月日・出生時刻・出生地から命式を計算し、2027年の12か月を月ごとに読み解く、A4・全26ページの日本語PDF鑑定書。4,980円（税込）。入力フォーム送信後24時間以内にメールでお届けします。" />
+<style>
+  :root{
+    --ivory:#F5F2EB;
+    --paper:#FFFDF8;
+    --green:#2C4A3E;
+    --green-soft:#EDF1EC;
+    --gold:#B8A27A;
+    --gold-soft:#F3ECDD;
+    --ink:#2A2A28;
+    --muted:#6F6A5F;
+    --line:#DCD5C6;
+    --alert:#9C3B28;
+    --max:960px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;
+    font-size:16.5px;
+    line-height:1.95;
+    letter-spacing:.015em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{
+    font-family:"Noto Serif JP","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+    font-weight:600;
+    letter-spacing:.05em;
+  }
+  a{color:var(--green);}
+  a:hover{opacity:.8;}
+  p{margin:0 0 1em;}
+  ul,ol{margin:0 0 1em;padding-left:1.4em;}
+  li{margin:0 0 .35em;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+
+  /* ---------- header / nav ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,242,235,.94);
+    backdrop-filter:saturate(1.2) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header__inner{
+    max-width:var(--max);margin:0 auto;padding:10px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{
+    display:flex;flex-direction:column;line-height:1.35;
+    color:var(--green);text-decoration:none;flex:0 0 auto;
+  }
+  .brand b{font-size:.98rem;letter-spacing:.08em;}
+  .brand small{font-size:.66rem;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;}
+  .site-nav{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end;}
+  .site-nav a{
+    font-size:.8rem;color:var(--muted);text-decoration:none;
+    padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap;
+  }
+  .site-nav a:hover{color:var(--green);border-bottom-color:var(--gold);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 44px;
+    background:
+      radial-gradient(circle at 85% 12%, rgba(184,162,122,.16), transparent 42%),
+      linear-gradient(180deg,#F7F4EE 0%,var(--ivory) 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero__inner{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    margin:0 0 14px;font-size:.7rem;letter-spacing:.3em;
+    color:var(--gold);text-transform:uppercase;
+  }
+  .hero h1{
+    margin:0 0 10px;font-size:clamp(1.9rem,4.4vw,3rem);
+    line-height:1.4;color:var(--green);letter-spacing:.04em;
+  }
+  .hero__sub{
+    margin:0 0 22px;font-size:clamp(1.05rem,2.2vw,1.35rem);
+    color:var(--green);line-height:1.7;
+  }
+  .hero__lede{max-width:44em;font-size:1rem;color:#45413A;}
+  .hero__panel{
+    margin-top:28px;padding:22px 24px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:16px;box-shadow:0 16px 40px rgba(44,74,62,.06);
+  }
+  .price-block{display:flex;flex-direction:column;line-height:1.25;}
+  .price-block__label{font-size:.7rem;letter-spacing:.18em;color:var(--gold);}
+  .price-block__value{font-size:2.1rem;font-weight:700;color:var(--green);letter-spacing:.02em;}
+  .price-block__value small{font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:0;}
+  .price-block__note{font-size:.78rem;color:var(--muted);}
+  .hero__facts{list-style:none;margin:0;padding:0;font-size:.88rem;color:#45413A;}
+  .hero__facts li{margin:0 0 2px;padding-left:1.1em;position:relative;}
+  .hero__facts li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:.62em;top:.45em;}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:2px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:12px 24px;
+    font-size:.95rem;font-weight:600;letter-spacing:.04em;
+    border-radius:12px;border:1.5px solid transparent;
+    text-decoration:none;cursor:pointer;
+    transition:filter .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn--primary{background:var(--green);color:var(--paper);}
+  .btn--primary:hover{filter:brightness(1.08);opacity:1;}
+  .btn--ghost{border-color:var(--gold);color:var(--green);background:transparent;}
+  .btn--ghost:hover{background:var(--gold-soft);opacity:1;}
+
+  /* ---------- sections ---------- */
+  main section{padding:54px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px;}
+  main section:nth-of-type(even){background:#F8F5EF;}
+  .section-head{margin-bottom:26px;}
+  .section-kicker{margin:0 0 6px;font-size:.68rem;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;}
+  h2{
+    margin:0 0 8px;font-size:clamp(1.35rem,2.8vw,1.75rem);
+    line-height:1.5;color:var(--green);
+  }
+  h3{margin:28px 0 10px;font-size:1.08rem;color:var(--green);letter-spacing:.03em;}
+  h4{margin:18px 0 6px;font-size:.98rem;color:var(--green);}
+  .section-lede{max-width:46em;color:#4C483F;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0 0;}
+  .card{
+    padding:20px 20px 16px;background:var(--paper);
+    border:1px solid var(--line);border-radius:14px;
+  }
+  .card h4{margin:0 0 6px;font-size:1rem;color:var(--green);}
+  .card p{margin:0;font-size:.92rem;color:#4C483F;}
+
+  .promise{display:grid;gap:14px;margin-top:16px;}
+  .promise__item{
+    display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;
+    padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  }
+  .promise__num{
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--green-soft);color:var(--green);
+    font-family:"Noto Serif JP","Noto Serif CJK JP",serif;font-weight:600;font-size:1.02rem;
+  }
+  .promise__item b{display:block;color:var(--green);margin-bottom:2px;}
+  .promise__item p{margin:0;font-size:.92rem;color:#4C483F;}
+
+  /* ---------- contents ---------- */
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px;margin:14px 0 0;}
+  .toc-list{list-style:none;margin:0;padding:0;}
+  .toc-list li{
+    display:grid;grid-template-columns:2.2em 1fr;gap:8px;
+    padding:7px 0;border-bottom:1px dotted var(--line);font-size:.92rem;
+  }
+  .toc-list li span:first-child{color:var(--gold);font-weight:600;font-size:.84rem;}
+  .toc-list--wide li{border-bottom:1px dotted var(--line);}
+  .toc-month{padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:14px;}
+  .toc-month b{color:var(--green);}
+  .toc-month ul{columns:2;column-gap:26px;padding-left:1.2em;margin:6px 0 0;font-size:.88rem;}
+
+  /* ---------- steps / delivery ---------- */
+  .steps{counter-reset:step;display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none;}
+  .steps li{
+    position:relative;padding:16px 20px 16px 58px;background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;font-size:.94rem;
+  }
+  .steps li::before{
+    counter-increment:step;content:counter(step);
+    position:absolute;left:18px;top:16px;
+    width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--green);color:var(--paper);font-size:.86rem;font-weight:700;
+  }
+  .steps li b{color:var(--green);}
+  .callout{
+    margin:18px 0 0;padding:16px 20px;
+    background:var(--gold-soft);border-left:4px solid var(--gold);
+    border-radius:0 10px 10px 0;font-size:.92rem;color:#4B4230;
+  }
+  .callout b{color:var(--green);}
+
+  /* ---------- pricing ---------- */
+  .price-card{
+    display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:center;
+    margin:18px 0 0;padding:24px 26px;
+    background:var(--paper);border:1.5px solid var(--green);border-radius:16px;
+  }
+  .price-card__name{font-size:1.08rem;color:var(--green);font-weight:600;margin:0 0 2px;}
+  .price-card__sub{margin:0;font-size:.86rem;color:var(--muted);}
+  .price-card__amount{text-align:right;line-height:1.2;flex:0 0 auto;}
+  .price-card__amount strong{font-size:2.2rem;color:var(--green);letter-spacing:.02em;}
+  .price-card__amount small{display:block;font-size:.76rem;color:var(--muted);}
+  .includes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:.93rem;}
+  .includes li{padding-left:1.5em;position:relative;}
+  .includes li::before{content:"❀";position:absolute;left:0;color:var(--gold);font-size:.9em;top:.15em;}
+
+  /* ---------- policy boxes ---------- */
+  .policy-box{
+    margin:16px 0 0;padding:20px 22px;background:var(--paper);
+    border:1px solid var(--line);border-radius:14px;
+  }
+  .policy-box--refund{border:1.5px solid var(--gold);background:#FFFCF4;}
+  .policy-box h3{margin-top:0;}
+  .policy-box p:last-child,.policy-box ul:last-child{margin-bottom:0;}
+  .policy-box .tag{
+    display:inline-block;margin-bottom:10px;padding:2px 10px;
+    border-radius:99px;background:var(--green);color:var(--paper);
+    font-size:.72rem;letter-spacing:.08em;
+  }
+  .policy-box .tag--gold{background:var(--gold);}
+  .legal{font-size:.9rem;color:#403C35;}
+  .legal h3{margin-top:30px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+  .legal h4{margin-top:16px;}
+  .legal p,.legal li{font-size:.9rem;line-height:1.9;}
+  .legal ol{padding-left:1.5em;}
+  .legal ol li{margin-bottom:.5em;}
+  table.legal-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:.9rem;}
+  table.legal-table th,table.legal-table td{
+    padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top;
+  }
+  table.legal-table th{width:34%;background:#F4F0E5;color:var(--green);font-weight:600;white-space:nowrap;}
+
+  /* ---------- contact / footer ---------- */
+  .contact-card{
+    padding:26px;background:var(--green);color:#EEF2EC;border-radius:16px;
+    display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;
+  }
+  .contact-card h2{color:#FFFDF8;margin:0 0 4px;}
+  .contact-card p{margin:0;font-size:.9rem;color:#DCE5DB;}
+  .contact-card a.mail{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:50px;padding:12px 24px;border-radius:12px;
+    background:#FFFDF8;color:var(--green);font-weight:700;
+    text-decoration:none;letter-spacing:.03em;font-size:1rem;
+  }
+  .contact-card a.mail:hover{opacity:.9;}
+  .footer{padding:28px 0 40px;font-size:.78rem;color:#8A8477;line-height:1.8;}
+  .footer__inner{max-width:var(--max);margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;}
+  .footer a{color:#8A8477;text-decoration:underline;text-underline-offset:2px;}
+
+  @media (max-width:720px){
+    body{font-size:16px;}
+    .site-header__inner{padding:8px 16px;flex-direction:column;align-items:flex-start;gap:4px;}
+    .site-nav{justify-content:flex-start;gap:2px 12px;}
+    .hero{padding:40px 0 32px;}
+    .hero__inner,.wrap,.footer__inner{padding-left:18px;padding-right:18px;}
+    main section{padding:40px 0;}
+    .price-card{grid-template-columns:1fr;}
+    .price-card__amount{text-align:left;}
+    .toc-month ul{columns:1;}
+    .promise__item{grid-template-columns:36px 1fr;padding:16px;}
+    table.legal-table th{white-space:normal;width:38%;}
+    .contact-card{padding:22px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+  @media print{
+    .site-header,.hero__actions,.contact-card{display:none;}
+    body{background:#fff;}
+    main section{padding:18px 0;page-break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="四柱推命 プレミアム鑑定書 2027 トップへ">
+      <b class="serif">四柱推命 プレミアム鑑定書 2027</b>
+      <small>Premium Saju Report 2027</small>
+    </a>
+    <nav class="site-nav" aria-label="ページ内メニュー">
+      <a href="#about">商品について</a>
+      <a href="#contents">26ページの構成</a>
+      <a href="#delivery">お届け方法</a>
+      <a href="#pricing">価格</a>
+      <a href="#refund">返金・キャンセル</a>
+      <a href="#terms">利用規約</a>
+      <a href="#privacy">プライバシー</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner">
+      <p class="eyebrow">Premium Saju Report 2027</p>
+      <h1 class="serif" id="hero-title">四柱推命 プレミアム鑑定書 2027</h1>
+      <p class="hero__sub serif">命式の根拠をたどる、あなただけの全26ページ。</p>
+      <p class="hero__lede">
+        生年月日・出生時刻・出生地から命式を計算し、2027年の12か月を月ごとに読み解く、A4・全26ページのPDF鑑定書（日本語）です。
+        無料占いの短い結果ではなく、命式のどの文字から、どんな根拠でそう読んだのかを、ページごとに確かめながら読める一冊です。
+      </p>
+
+      <div class="hero__panel">
+        <div class="price-block">
+          <span class="price-block__label">販売価格</span>
+          <span class="price-block__value">4,980円 <small>（税込）</small></span>
+          <span class="price-block__note">買い切り・追加料金なし</span>
+        </div>
+        <ul class="hero__facts">
+          <li>デジタルコンテンツ（PDF・A4・全26ページ・日本語）</li>
+          <li>入力フォーム送信後、24時間以内にメールでお届け</li>
+          <li>お支払いは Dodo Payments のセキュアなチェックアウト</li>
+        </ul>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#pricing">価格とお申し込み</a>
+          <a class="btn btn--ghost" href="#contents">26ページの構成を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">About the Report</p>
+        <h2 class="serif" id="about-title">商品について</h2>
+        <p class="section-lede">
+          「なぜそう読めるのか」まで書いてある、四柱推命の鑑定書です。
+          命式の計算は天文データに基づく計算エンジンで行い、読み方の根拠を一つずつ示します。
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h4 class="serif">計算の正確さ</h4>
+          <p>年柱・月柱は立春と各節入りの正確な時刻で判定します。出生地の経度による時刻補正（経度1度につき4分）も反映し、計算の前提を本文に明記します。</p>
+        </div>
+        <div class="card">
+          <h4 class="serif">根拠の明示</h4>
+          <p>すべての読み方に「命理学的な根拠」を添えます。通変星・蔵干・合冲刑害など、命式のどの文字から読んだのかを確かめられます。</p>
+        </div>
+        <div class="card">
+          <h4 class="serif">暮らしへの翻訳</h4>
+          <p>難しい用語で終わらせず、仕事・お金・人間関係・心の整え方として、日々の選択に使える言葉でお伝えします。</p>
+        </div>
+      </div>
+
+      <h3 class="serif">こんな方へ</h3>
+      <ul>
+        <li>無料占いの短い結果では、物足りなさを感じている方</li>
+        <li>仕事・お金・人間関係の節目に、自分の軸を確かめたい方</li>
+        <li>根拠のない断定ではなく、理由のある読み方を求める方</li>
+        <li>2027年を、月ごとに計画的に過ごしたい方</li>
+      </ul>
+
+      <div class="callout">
+        <b>本商品は「娯楽（Entertainment only）」と自己理解（自己省察）のための読み物です。</b>
+        未来の出来事や結果を保証・予言するものではなく、医療・法律・投資・健康などの専門的な助言に代わるものでもありません。
+        エンターテインメントとして、またご自身を見つめる材料としてお楽しみください。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTENTS ================= -->
+  <section id="contents" aria-labelledby="contents-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">What's Inside</p>
+        <h2 class="serif" id="contents-title">26ページの構成</h2>
+        <p class="section-lede">
+          A4縦・全26ページ。表紙から2027年12月の月運まで、すべてお一人の命式をもとに作成します。
+        </p>
+      </div>
+
+      <div class="toc-grid">
+        <ul class="toc-list">
+          <li><span>01</span><span>表紙（お名前入り）</span></li>
+          <li><span>02</span><span>はじめに・読み方の範囲</span></li>
+          <li><span>03</span><span>命式（年柱・月柱・日柱・時柱、通変星、蔵干）</span></li>
+          <li><span>04</span><span>月令と五行の配置</span></li>
+          <li><span>05</span><span>気質</span></li>
+          <li><span>06</span><span>才能</span></li>
+          <li><span>07</span><span>通変星と内側の緊張</span></li>
+          <li><span>08</span><span>総合的な読み方</span></li>
+        </ul>
+        <ul class="toc-list">
+          <li><span>09</span><span>仕事</span></li>
+          <li><span>10</span><span>お金</span></li>
+          <li><span>11</span><span>人間関係</span></li>
+          <li><span>12–13</span><span>大運の流れ（10年ごとのテーマ）</span></li>
+          <li><span>14–25</span><span>2027年1月〜12月の月運（各月）</span></li>
+          <li><span>26</span><span>おわりに・読み方の範囲</span></li>
+        </ul>
+      </div>
+
+      <div class="toc-month">
+        <b>2027年の月運（各月の構成）</b>
+        <p style="margin:4px 0 0;font-size:.9rem;color:#4C483F;">対象期間（節入り基準）／テーマ／四つの分野／命理学的な根拠／問い</p>
+        <ul>
+          <li>仕事・学び</li>
+          <li>金運・暮らし</li>
+          <li>人間関係</li>
+          <li>心の整え方</li>
+        </ul>
+      </div>
+
+      <h3 class="serif">計算の前提</h3>
+      <p style="font-size:.94rem;">
+        年柱と月柱は、立春と各節入りの正確な時刻で判定します（例：2027年の立春は2月4日10時46分、啓蟄は3月6日04時39分、日本時間）。
+        暦の月と命理学の月は同じではありません。出生地の経度による時刻補正を反映し、計算の前提は鑑定書の中に明記します。
+        23時台に生まれた方は翌日の日柱として扱います。出生時刻が分からない場合は、時柱を除いた三柱で作成し、その旨を鑑定書に記載します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= DELIVERY ================= -->
+  <section id="delivery" aria-labelledby="delivery-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">How It Works</p>
+        <h2 class="serif" id="delivery-title">お届け方法</h2>
+        <p class="section-lede">
+          ご注文後にご案内する入力フォームへご記入いただき、内容を確認のうえで作成します。
+          あなた専用の鑑定書PDF（A4・全26ページ）は、<strong>フォーム送信後24時間以内に、ご入力のメールアドレス宛にメールでお届け</strong>します。
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li><b>ご注文・お支払い</b><br />Dodo Payments のチェックアウト画面でお支払いいただきます。ご注文完了後、ご登録のメールアドレスへ入力フォームのご案内をお送りします。</li>
+        <li><b>入力フォームにご記入</b><br />お名前（鑑定書に記載するお名前）・生年月日・出生時刻・出生地（都道府県のみでも結構です）をご入力ください。所用時間は3分ほどです。旧暦で生まれた方は、フォームで旧暦（韓国旧暦基準）と閏月の有無をお選びいただけます。</li>
+        <li><b>確認・作成</b><br />ご記入いただいた内容とご注文を照合し、確認がとれてから、あなた専用の命式を計算して鑑定書を作成します。</li>
+        <li><b>メールでお届け</b><br />入力フォームの送信後24時間以内に、鑑定書PDF（A4・全26ページ）を、ご入力のメールアドレス宛に添付してお送りします。</li>
+      </ol>
+
+      <ul class="includes">
+        <li>お届けするのは、あなた専用に作成した本編PDF（A4・全26ページ）です。即時ダウンロード形式ではなく、メールでのお届けです。</li>
+        <li>お届け先は、入力フォームにご記入いただいたメールアドレスです。ご注文時と異なるアドレスをご記入の場合は、フォームのアドレスへお送りします。入力の誤りで届かない場合は、お問い合わせください。</li>
+        <li>携帯電話のアドレス（@docomo.ne.jp、@ezweb.ne.jp、@softbank.ne.jp など）は、迷惑メール設定により届かないことがあります。パソコンのアドレスか、受信設定をご確認のうえご注文ください。</li>
+        <li>作成開始後にご入力内容の変更をご希望の場合は、できるだけ早めにご連絡ください。作成・お届け後の作り直しは、原則としてお受けできません。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Pricing</p>
+        <h2 class="serif" id="pricing-title">価格・お支払い</h2>
+      </div>
+
+      <div class="price-card" aria-label="価格">
+        <div>
+          <p class="price-card__name">四柱推命 プレミアム鑑定書 2027</p>
+          <p class="price-card__sub">A4・全26ページ／PDF／日本語／お一人様ごとに作成／買い切り</p>
+        </div>
+        <div class="price-card__amount">
+          <strong>4,980円</strong>
+          <small>税込（JPY）</small>
+        </div>
+      </div>
+
+      <ul class="includes">
+        <li>代金は買い切り型です。月額料金・追加料金・配送料はかかりません（インターネット通信料はお客様のご負担となります）。</li>
+        <li>お支払いは <strong>Dodo Payments</strong> が運営するセキュアなチェックアウトページで行います。Dodo Payments は Merchant of Record として、決済・請求・税務処理を代行します。</li>
+        <li>ご利用いただけるお支払い方法は、チェックアウト画面に表示されるものに限ります。</li>
+        <li>表示価格は予告なく変更される場合があります。ご注文時点の価格が適用されます。</li>
+      </ul>
+
+      <h3 class="serif">お申し込みについて</h3>
+      <p style="font-size:.94rem;">
+        現在、決済ページの公開準備を進めています。公開後は、本ページの「お申し込み」ボタンから Dodo Payments のチェックアウトへお進みいただけます。
+        ご購入前のご質問や先行のお申し込みは、下記のメールアドレスまでお気軽にお問い合わせください。
+      </p>
+      <p><a class="btn btn--ghost" href="mailto:srp21@naver.com?subject=%E3%80%90%E5%9B%9B%E6%9F%B1%E6%8E%A8%E5%91%BD%20%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E9%91%91%E5%AE%9A%E6%9B%B8%202027%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">お問い合わせはこちら（srp21@naver.com）</a></p>
+    </div>
+  </section>
+
+  <!-- ================= REFUND ================= -->
+  <section id="refund" aria-labelledby="refund-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Refund &amp; Cancellation</p>
+        <h2 class="serif" id="refund-title">返金・キャンセルポリシー</h2>
+        <p class="section-lede">
+          本ページでのご購入は Dodo Payments を通じた決済です。以下は Dodo Payments の標準返金ポリシーに沿った、当店の返金・キャンセル条件です。
+        </p>
+      </div>
+
+      <div class="policy-box policy-box--refund">
+        <span class="tag tag--gold">7日以内の全額返金</span>
+        <h3 class="serif">ご購入から7日以内のご連絡で、全額返金いたします</h3>
+        <ul>
+          <li><strong>対象期間：</strong>ご購入日（決済完了日）から<strong>7日以内</strong>に、下記の連絡先へ返金をご請求いただいた場合。</li>
+          <li><strong>返金額：</strong>お支払いいただいた金額の全額（4,980円）。返金手数料はお客様のご負担にはなりません。</li>
+          <li><strong>返金方法：</strong>Dodo Payments を通じて、ご利用の決済手段へ返金します。元の決済手段への反映まで、数営業日から10営業日ほどかかる場合があります。</li>
+          <li><strong>お届け済みの場合：</strong>すでに鑑定書PDFをお届けしている場合も、ご購入から7日以内であれば返金に対応いたします。返金後は、お手元のPDFファイルを削除し、利用・再配布を中止してください。</li>
+          <li><strong>お手続き：</strong>メール（<a href="mailto:srp21@naver.com">srp21@naver.com</a>）に、件名「返金希望」、ご注文番号、ご購入時のメールアドレスをご記載のうえご連絡ください。内容を確認できしだい、返金手続きを進めます。</li>
+          <li><strong>キャンセル：</strong>上記7日以内の返金請求をもって、ご注文のキャンセルとして承ります。お届け前であっても、7日を過ぎた後のキャンセル・返金は原則としてお受けできません。</li>
+        </ul>
+        <p style="margin-top:10px;font-size:.86rem;color:#5B5342;">
+          ※ 本ポリシーは、法令により認められたお客様の権利を制限するものではありません。決済事業者（Dodo Payments）の定める規約・返金規定が優先して適用される場合があります。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TERMS ================= -->
+  <section id="terms" aria-labelledby="terms-title">
+    <div class="wrap legal">
+      <div class="section-head">
+        <p class="section-kicker">Terms of Service</p>
+        <h2 class="serif" id="terms-title">利用規約</h2>
+        <p class="section-lede">この利用規約は、当店が提供するデジタルコンテンツ「四柱推命 プレミアム鑑定書 2027」のご利用条件を定めるものです。</p>
+      </div>
+
+      <h3 class="serif">第1条（適用）</h3>
+      <p>本規約は、お客様が当店の提供する「四柱推命 プレミアム鑑定書 2027」（以下「本商品」）をご購入・ご利用いただく際の条件を定めるものです。お客様は、ご注文をもって本規約に同意したものとみなします。</p>
+
+      <h3 class="serif">第2条（商品の内容）</h3>
+      <p>本商品は、お客様からご提供いただいたお名前・生年月日・出生時刻・出生地をもとに作成する、お一人様専用のデジタル鑑定書（日本語・A4・全26ページ・PDF）です。無形のデジタルコンテンツであり、実物の配送はありません。</p>
+
+      <h3 class="serif">第3条（お申し込み・契約の成立）</h3>
+      <p>お客様は Dodo Payments のチェックアウトを通じて本商品をお申し込みいただけます。決済が完了した時点で、本商品の販売契約が成立します。ご注文後、入力フォームのご案内をメールでお送りします。</p>
+
+      <h3 class="serif">第4条（価格・お支払い）</h3>
+      <p>本商品の販売価格は 4,980円（税込）です。お支払いは Dodo Payments が提供する決済手段により、ご注文時に一括でお支払いいただきます。Dodo Payments は Merchant of Record として決済・請求・税務処理を代行します。</p>
+
+      <h3 class="serif">第5条（お届け）</h3>
+      <ol>
+        <li>ご注文後、入力フォームにご記入いただいた内容を確認・照合のうえ、あなた専用の本編PDF（A4・全26ページ）を作成します。</li>
+        <li>本商品は、入力フォームの送信後<strong>24時間以内</strong>に、ご入力のメールアドレス宛に添付ファイル（PDF）としてメールでお届けします。即時ダウンロード形式ではありません。</li>
+        <li>メールアドレスの入力誤り、受信拒否設定、迷惑メールフォルダ等によりメールが届かない場合、当店は再送のご連絡を承りますが、お客様の入力内容に起因する未着について責任を負いません。</li>
+        <li>天災地変、通信障害、その他当店の合理的な支配を超える事由によりお届けが遅れる場合は、速やかにご連絡し、合理的な範囲で対応します。</li>
+      </ol>
+
+      <h3 class="serif">第6条（個人情報の取り扱い）</h3>
+      <p>お客様から取得した個人情報は、別途定める「プライバシーポリシー」に従って適切に取り扱います。ご入力いただいた情報は、本商品の作成とお届けにのみ使用し、お届けから30日以内に当方の保管する入力データおよび作成ファイルを削除します。</p>
+
+      <h3 class="serif">第7条（利用許諾・禁止事項）</h3>
+      <ol>
+        <li>当店はお客様に対し、お届けした鑑定書を個人的に利用するための、譲渡不能・非独占的な利用許諾を付与します。</li>
+        <li>お客様は、当店の書面による事前の承諾なく、次の行為を行ってはなりません。
+          <ul>
+            <li>本商品（PDFデータを含む）の複製、転売、再配布、貸与、公衆送信、その他第三者の利用に供する行為</li>
+            <li>本商品の全部または一部を改変し、自作の商品として販売・公開する行為</li>
+            <li>当店または第三者の権利を侵害する行為、法令に違反する行為</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3 class="serif">第8条（返金・キャンセル）</h3>
+      <p>返金およびキャンセルは、「返金・キャンセルポリシー」に定めるとおり、ご購入から7日以内のご連絡による全額返金に対応します。詳細は<a href="#refund">返金・キャンセルポリシー</a>をご確認ください。</p>
+
+      <h3 class="serif">第9条（免責事項・読み方の範囲）</h3>
+      <ol>
+        <li>本商品は、伝統的な命理学（四柱推命）の視点による読み物であり、<strong>娯楽（Entertainment only）と自己理解（自己省察）のためのコンテンツ</strong>です。未来の出来事や結果を保証・予言するものではありません。</li>
+        <li>本商品は、医療・法律・投資・健康・福祉などの専門的な助言に代わるものではありません。健康・財産・人間関係など大切なご判断の際は、専門家の助言とあわせてご検討ください。</li>
+        <li>本商品の命式計算は、天文データ（NASA JPL DE440s）に基づく計算エンジンで行い、文章の作成にはAIの支援を用いています。内容の正確性・完全性・特定目的への適合性について保証するものではなく、AIによる生成物が誤りを含む可能性があることをご了承ください。</li>
+        <li>本商品の利用によりお客様に生じた損害について、当店は故意または重過失による場合を除き、責任を負いません。当店の責任が認められる場合でも、その上限はお客様が当店にお支払いいただいた金額とします。</li>
+      </ol>
+
+      <h3 class="serif">第10条（権利帰属）</h3>
+      <p>本商品および本ページに含まれる文章・図表・デザイン・プログラムその他の知的財産権は、当店または正当な権利者に帰属します。本規約は、お客様に本商品の個人的利用の範囲を超える権利を譲渡するものではありません。</p>
+
+      <h3 class="serif">第11条（規約の変更）</h3>
+      <p>当店は、必要と判断した場合、本規約を変更することがあります。変更後の規約は本ページに掲載した時点から効力を生じます。変更後に本商品をご購入・ご利用いただいた場合、変更後の規約に同意したものとみなします。</p>
+
+      <h3 class="serif">第12条（準拠法・紛争解決）</h3>
+      <p>本規約は日本法に準拠します。本商品に関して紛争が生じた場合は、当店とお客様は誠実に協議し、解決を図るものとします。</p>
+
+      <p style="margin-top:18px;font-size:.82rem;color:var(--muted);">制定日：2026年12月16日</p>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY ================= -->
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap legal">
+      <div class="section-head">
+        <p class="section-kicker">Privacy Policy</p>
+        <h2 class="serif" id="privacy-title">プライバシーポリシー</h2>
+        <p class="section-lede">当店（hikari-suimei）は、お客様の個人情報を以下のとおり取り扱います。</p>
+      </div>
+
+      <h3 class="serif">1. 取得する情報</h3>
+      <ul>
+        <li>お名前（鑑定書に記載するお名前）</li>
+        <li>メールアドレス</li>
+        <li>ご注文番号、ご注文内容、決済に関する情報（決済事業者 Dodo Payments から共有されるものを含む。当店がカード番号等の決済情報を保管することはありません）</li>
+        <li>生年月日（旧暦の場合はその旨および閏月の有無）、出生時刻（または不明の旨）、出生地（都道府県・市区町村）</li>
+        <li>お問い合わせの内容</li>
+        <li>本ページ・入力フォームの利用に伴い自動的に送信される技術情報（IPアドレス、ブラウザ情報、利用日時など）</li>
+      </ul>
+
+      <h3 class="serif">2. 利用目的</h3>
+      <ul>
+        <li>あなた専用の鑑定書PDFを作成し、お届けするため</li>
+        <li>ご注文の確認、本人確認、お問い合わせへの対応のため</li>
+        <li>不正なご注文・不正利用の防止、安全管理のため</li>
+        <li>法令または規約に基づく対応のため</li>
+      </ul>
+      <p>上記の目的以外で個人情報を利用することはありません。マーケティング目的のメール配信は行いません。</p>
+
+      <h3 class="serif">3. 第三者提供・委託</h3>
+      <p>当店は、法令に基づく場合を除き、お客様の同意なく個人情報を第三者に提供しません。ただし、本商品の提供に必要な範囲で、以下の事業者に情報の取り扱いを委託し、または決済のために共有します。</p>
+      <ul>
+        <li><strong>Dodo Payments</strong>：決済処理、請求、税務処理（Merchant of Record としての対応）</li>
+        <li><strong>Web3Forms</strong>：入力フォームの送信内容の受信・当店メールへの転送</li>
+        <li><strong>メールサービス提供者（NAVER）</strong>：お問い合わせ・鑑定書PDFのメール送受信</li>
+      </ul>
+      <p>各委託先・決済事業者は、自らのプライバシーポリシーに基づき情報を取り扱います。当店は、委託先に対し必要かつ適切な監督を行います。</p>
+
+      <h3 class="serif">4. 保管期間と削除</h3>
+      <ul>
+        <li>ご入力いただいた個人情報（お名前・メールアドレス・ご注文番号・生年月日・出生時刻・出生地）および作成した鑑定書PDFは、<strong>お届けから30日以内</strong>に削除します。</li>
+        <li>お届け前にご注文がキャンセル・返金となった場合は、手続き完了後速やかに削除します（遅くとも入力フォームの送信から30日以内）。</li>
+        <li>入力フォームの送信内容は Web3Forms の保存期間（30日）内に当店メールへ転送され、当店メールに届いた通知メールも上記30日以内に削除します。</li>
+        <li>法令により保存が義務付けられている記録（決済・会計に関する最小限の記録など）については、法令で定められた期間保存する場合があります。</li>
+      </ul>
+
+      <h3 class="serif">5. 安全管理</h3>
+      <p>当店は、個人情報の漏えい、滅失、毀損の防止その他の安全管理のため、アクセス可能な範囲の制限、メールアカウントの適切な管理など、必要かつ合理的な措置を講じます。</p>
+
+      <h3 class="serif">6. 開示・訂正・削除・利用停止のご請求</h3>
+      <p>お客様は、当店が保有するご自身の個人情報について、開示、訂正、追加、削除、利用停止を求めることができます。下記の連絡先までメールでご連絡ください。ご本人であることを確認できしだい、法令に従い速やかに対応いたします。</p>
+      <p>連絡先：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+
+      <h3 class="serif">7. Cookie 等について</h3>
+      <p>本ページ自体は、お客様を追跡するための Cookie やアクセス解析ツールを使用していません。決済ページ（Dodo Payments）における Cookie 等の取り扱いは、Dodo Payments のプライバシーポリシーに従います。</p>
+
+      <h3 class="serif">8. 未成年の方のご利用</h3>
+      <p>18歳未満の方が本商品をご購入される場合は、保護者の方の同意を得たうえでご利用ください。</p>
+
+      <h3 class="serif">9. 本ポリシーの変更</h3>
+      <p>当店は、法令の変更やサービス内容の変更に応じて、本ポリシーを改定することがあります。改定後の内容は本ページに掲載した時点から適用されます。</p>
+
+      <h3 class="serif">10. お問い合わせ窓口</h3>
+      <p>販売事業者：hikari-suimei<br />メールアドレス：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+
+      <p style="margin-top:18px;font-size:.82rem;color:var(--muted);">制定日：2026年12月16日</p>
+    </div>
+  </section>
+
+  <!-- ================= AI / DISCLAIMER ================= -->
+  <section id="disclosure" aria-labelledby="disclosure-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">AI &amp; Entertainment Disclosure</p>
+        <h2 class="serif" id="disclosure-title">AIの活用と免責について</h2>
+      </div>
+
+      <div class="policy-box">
+        <span class="tag">Entertainment only</span>
+        <h3 class="serif">娯楽と自己理解のための読み物です</h3>
+        <p>
+          本鑑定書は、伝統的な命理学（四柱推命）の視点による読み方です。娯楽（Entertainment only）と自己理解（自己省察）のための読み物としてお楽しみください。
+          健康・財産・人間関係などの結果を保証するものではなく、未来の出来事を予言するものでもありません。
+          医療・法律・投資などの専門的な助言に代わるものではありませんので、大切なご判断の際は、専門家の助言とあわせてご活用ください。
+        </p>
+      </div>
+
+      <div class="policy-box">
+        <span class="tag">AI の活用</span>
+        <h3 class="serif">計算は計算エンジン、文章作成にはAIの支援を用いています</h3>
+        <ul>
+          <li>命式の計算は、天文データ（NASA JPL DE440s）に基づく計算エンジンで行っています。</li>
+          <li>本文の作成にはAIの支援を用いており、その旨を鑑定書および本ページに明記しています。</li>
+          <li>計算の前提と根拠は鑑定書の中に記載し、根拠のない断定や予言はいたしません。</li>
+          <li>AIによる生成物は、誤りや不正確な表現を含む可能性があります。内容の正確性・完全性を保証するものではありません。</li>
+          <li>強弱・用神・吉凶など、検証されていない事項については断定しません。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMMERCE DISCLOSURE ================= -->
+  <section id="commerce" aria-labelledby="commerce-title">
+    <div class="wrap legal">
+      <div class="section-head">
+        <p class="section-kicker">Legal Information</p>
+        <h2 class="serif" id="commerce-title">事業者情報・特定商取引法に基づく表記</h2>
+      </div>
+
+      <table class="legal-table">
+        <tbody>
+          <tr><th>販売事業者</th><td>hikari-suimei（個人事業者）</td></tr>
+          <tr><th>所在地・電話番号</th><td>ご請求があった場合、遅滞なく電子メールにて開示いたします。</td></tr>
+          <tr><th>メールアドレス</th><td><a href="mailto:srp21@naver.com">srp21@naver.com</a></td></tr>
+          <tr><th>販売URL</th><td>本ページ</td></tr>
+          <tr><th>販売価格</th><td>4,980円（税込）</td></tr>
+          <tr><th>商品代金以外の必要料金</th><td>なし（インターネット通信料はお客様のご負担となります）</td></tr>
+          <tr><th>お支払い方法</th><td>Dodo Payments が提供する決済手段（クレジットカード等。利用可能な方法はチェックアウト画面に表示されます）</td></tr>
+          <tr><th>お支払い時期</th><td>ご注文時のお支払い（一括）</td></tr>
+          <tr><th>商品の引渡し時期</th><td>入力フォームの送信後24時間以内に、ご入力のメールアドレス宛にメールでお届け</td></tr>
+          <tr><th>返品・返金・キャンセル</th><td>ご購入から7日以内のご連絡で全額返金いたします。詳細は<a href="#refund">返金・キャンセルポリシー</a>をご確認ください。</td></tr>
+          <tr><th>販売数量の制限</th><td>なし（お一人様ごとに作成するデジタルコンテンツです）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="section-kicker" style="color:#C9B68E;">Contact</p>
+          <h2 class="serif" id="contact-title">お問い合わせ</h2>
+          <p>ご購入前のご質問、ご注文・お届けに関するご連絡は、下記のメールアドレスまでお気軽にご連絡ください。<br />通常2営業日以内に返信いたします（土日祝日を除く）。</p>
+        </div>
+        <a class="mail" href="mailto:srp21@naver.com">srp21@naver.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© 2026 hikari-suimei — 四柱推命 プレミアム鑑定書 2027</span>
+    <span>
+      <a href="#terms">利用規約</a> ・
+      <a href="#privacy">プライバシーポリシー</a> ・
+      <a href="#refund">返金・キャンセルポリシー</a> ・
+      <a href="#commerce">特定商取引法に基づく表記</a> ・
+      <a href="#contact">お問い合わせ</a>
+    </span>
+    <span>最終更新日：2026年12月16日</span>
+  </div>
+</footer>
+
+</body>
+</html>
