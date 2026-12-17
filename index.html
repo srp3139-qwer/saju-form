@@ -1,827 +1,594 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#F5F2EB" />
-<meta name="robots" content="noindex" />
-<title>鑑定書の作成に必要な情報をご入力ください</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>四柱ノート（SAJUNOTE）｜星座 × 四柱推命 × 16タイプで読みほどく鑑定書</title>
+<meta name="description" content="四柱ノート（SAJUNOTE）— 星座 × 四柱推命 × 16タイプ（MBTI）の三層分析で読む、あなただけのプレミアム鑑定書（全26ページ・4,980円）。フォーム送信後24時間以内にメールでPDFをお届けします。">
+<meta name="theme-color" content="#1f4536">
+<meta name="robots" content="noindex">
 <style>
-  :root{
-    --ivory:#F5F2EB;
-    --paper:#FFFDF8;
-    --green:#2C4A3E;
-    --green-soft:#EDF1EC;
-    --gold:#B8A27A;
-    --ink:#2A2A28;
-    --muted:#6F6A5F;
-    --line:#DCD5C6;
-    --alert:#9C3B28;
-    --radius:14px;
-    --tap:56px;
-  }
+:root{
+  --ivory:#F5F1E6;
+  --cream:#FFFDF7;
+  --green:#1f4536;
+  --green-deep:#163629;
+  --green-tint:#EDF3EE;
+  --gold:#B7925A;
+  --gold-soft:#D9BE8A;
+  --gold-line:#E4D3B2;
+  --burgundy:#7C3A34;
+  --ink:#2B2A24;
+  --muted:#7C7666;
+  --line:#E2D7C2;
+  --serif:"Noto Serif JP","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --sans:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;letter-spacing:.01em;line-break:strict;word-break:normal;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.page{max-width:580px;margin:0 auto;padding:0 0 36px}
 
-  *{box-sizing:border-box;}
-  [hidden]{display:none !important;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0;
-    background:var(--ivory);
-    color:var(--ink);
-    font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;
-    font-size:18px;
-    line-height:1.85;
-    letter-spacing:.02em;
-    -webkit-font-smoothing:antialiased;
-  }
-  .serif{
-    font-family:"Noto Serif JP","Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
-    font-weight:600;
-    letter-spacing:.06em;
-  }
+/* ---------- Hero ---------- */
+.hero{padding:20px 16px 0}
+.hero-card{position:relative;overflow:hidden;text-align:center;color:#F8F4E8;border-radius:24px;padding:32px 20px 28px;
+  background:radial-gradient(120% 90% at 85% 8%,rgba(217,190,138,.22) 0%,rgba(217,190,138,0) 45%),linear-gradient(160deg,#265440 0%,#1f4536 50%,#183a2d 100%);
+  box-shadow:0 20px 34px -24px rgba(22,54,41,.65)}
+.hero-card::before{content:"✦";position:absolute;top:15px;left:18px;color:var(--gold-soft);opacity:.55;font-size:12px;line-height:1}
+.hero-card::after{content:"☾";position:absolute;top:13px;right:20px;color:var(--gold-soft);opacity:.6;font-size:14px;line-height:1}
+.brand{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--gold-soft);line-height:1.5}
+.brand .star{font-size:9px;transform:translateY(-1px)}
 
-  .app{max-width:600px;margin:0 auto;padding:0 20px 48px;}
+/* 三層バッジ（ヒーロー最上部） */
+.layer-pills{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;margin:0 0 15px;padding:0}
+.layer-pills li{font-size:11px;font-weight:700;letter-spacing:.02em;color:#FBF7EC;background:rgba(217,190,138,.18);border:1px solid rgba(217,190,138,.62);border-radius:999px;padding:5px 11px;line-height:1.4;white-space:nowrap}
+.layer-pills .sep{font-size:10px;font-weight:700;color:var(--gold-soft);opacity:.85;padding:0;border:0;background:none;line-height:1}
 
-  /* ---------- header ---------- */
-  .masthead{padding:30px 0 18px;border-bottom:1px solid var(--line);}
-  .masthead__kicker{
-    margin:0 0 10px;
-    font-size:.72rem;
-    letter-spacing:.28em;
-    color:var(--gold);
-    text-transform:uppercase;
-  }
-  .masthead h1{
-    margin:0;
-    font-size:1.42rem;
-    line-height:1.6;
-    color:var(--green);
-  }
-  .masthead__lede{
-    margin:14px 0 0;
-    font-size:.95rem;
-    line-height:1.9;
-    color:#4C483F;
-  }
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.9vw,25px);line-height:1.5;letter-spacing:0;margin:0 0 12px;color:#FBF7EC}
+.hero-sub{margin:0 auto 16px;max-width:330px;font-size:13.5px;line-height:1.85;color:#DED6BF}
+.hero-three{margin:0 auto 22px;max-width:340px;text-align:left;border-top:1px solid rgba(248,244,232,.18);border-bottom:1px solid rgba(248,244,232,.18);padding:11px 2px}
+.hero-three div{display:grid;grid-template-columns:74px 1fr;gap:9px;align-items:baseline;padding:4px 0}
+.hero-three b{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--gold-soft);line-height:1.5}
+.hero-three span{font-size:12px;color:#E4DCC6;line-height:1.6}
+.hero-three em{display:block;margin:7px 0 0;font-size:11.5px;font-style:normal;line-height:1.75;color:#CBC2A7;text-align:center}
+.cta{display:inline-block;background:var(--gold-soft);color:#17382b;font-weight:800;font-size:16px;letter-spacing:.02em;padding:15px 34px;border-radius:999px;text-decoration:none;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px rgba(0,0,0,.55)}
+.hero-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.hero-points li{font-size:11.5px;color:#CBC2A7;border:1px solid rgba(217,190,138,.32);border-radius:999px;padding:4px 11px;line-height:1.5}
 
-  /* ---------- preview banner ---------- */
-  .preview-banner{
-    margin:18px 0 0;
-    padding:12px 14px;
-    border:1px dashed var(--gold);
-    border-radius:10px;
-    background:#FBF7EC;
-    font-size:.85rem;
-    line-height:1.7;
-    color:#6B6045;
-  }
-  .preview-banner strong{color:#7A6537;}
+/* ---------- Common section ---------- */
+.section{padding:36px 16px 0}
+.eyebrow{display:block;text-align:center;font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--gold);margin:0 0 6px;line-height:1.4}
+.section-title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:0;color:var(--green);text-align:center;margin:0 0 4px;line-height:1.5}
+.section-note{margin:0 auto 18px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
 
-  /* ---------- progress ---------- */
-  .progress{margin:20px 0 4px;}
-  .progress__meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    font-size:.8rem;
-    color:var(--muted);
-    letter-spacing:.08em;
-    margin-bottom:8px;
-  }
-  .progress__meta b{color:var(--green);font-weight:600;}
-  .progress__track{
-    height:4px;
-    background:#E7E1D3;
-    border-radius:99px;
-    overflow:hidden;
-  }
-  .progress__fill{
-    height:100%;
-    width:14%;
-    background:var(--gold);
-    border-radius:99px;
-    transition:width .28s ease;
-  }
+/* ---------- Three layers ---------- */
+.layer-list{margin:0;padding:0}
+.layer-card{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 11px;box-shadow:0 10px 22px -20px rgba(31,69,54,.45)}
+.layer-head{display:flex;align-items:center;gap:9px;margin:0 0 4px}
+.layer-no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--green);color:#F8F4E8;font-family:var(--serif);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.layer-card h3{font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--green);margin:0;line-height:1.45}
+.layer-en{display:block;font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--gold);line-height:1.5;margin-top:1px}
+.layer-role{display:inline-block;margin:6px 0 7px;font-size:11.5px;font-weight:700;color:var(--burgundy);background:#F7EBDD;border-radius:7px;padding:3px 9px;line-height:1.5}
+.layer-desc{margin:0;font-size:13px;color:#4A483E;line-height:1.8}
+.layer-note{margin:14px 0 0;padding:13px 15px;background:var(--green-tint);border:1px solid #DCE7DE;border-radius:12px;font-size:12.5px;line-height:1.8;color:#37503F;text-align:center}
+.layer-note b{color:var(--green)}
 
-  /* ---------- step ---------- */
-  body:not(.is-first) .masthead{display:none;}
-  body:not(.is-first) .app{padding-top:6px;}
-  .step{display:none;padding:22px 0 8px;}
-  .step.is-active{display:block;}
-  .step__index{
-    margin:0 0 6px;
-    font-size:.72rem;
-    letter-spacing:.22em;
-    color:var(--gold);
-  }
-  .step h2{
-    margin:0 0 10px;
-    font-size:1.32rem;
-    line-height:1.6;
-    color:var(--green);
-  }
-  .step__lede{
-    margin:0 0 24px;
-    font-size:.95rem;
-    line-height:1.9;
-    color:#4C483F;
-  }
+/* ---------- Products ---------- */
+.product{position:relative;background:var(--cream);border:1.5px solid #C9A86A;border-radius:18px;padding:22px 20px;margin:0 0 14px;background:linear-gradient(180deg,#FFFDF7 0%,#FAF4E6 100%);box-shadow:0 12px 26px -18px rgba(31,69,54,.4)}
+.ribbon{position:absolute;top:16px;right:16px;background:var(--burgundy);color:#F8F4E8;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;line-height:1.6}
+.tier{display:block;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--gold);margin:0 0 2px;line-height:1.5}
+.product h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--green);margin:0 0 7px;line-height:1.4}
+.product .desc{margin:0;font-size:13.5px;color:#4A483E;line-height:1.8}
+.features{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.features li{position:relative;padding-left:13px;font-size:12px;color:#3F4A42;line-height:1.6}
+.features li::before{content:"✦";position:absolute;left:0;top:0;color:var(--gold);font-size:9px;line-height:1.9}
+.price{display:flex;align-items:baseline;gap:3px;margin:14px 0 0;color:var(--green);line-height:1}
+.price strong{font-family:var(--serif);font-size:31px;font-weight:700;letter-spacing:0}
+.price span{font-size:14px;font-weight:700}
+.price-note{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
 
-  /* ---------- fields ---------- */
-  .field{margin-bottom:24px;}
-  .field__label{
-    display:block;
-    margin-bottom:9px;
-    font-size:1rem;
-    font-weight:600;
-    line-height:1.65;
-  }
-  .req,.opt{
-    display:inline-block;
-    margin-left:8px;
-    padding:2px 8px;
-    border-radius:99px;
-    font-size:.7rem;
-    font-weight:600;
-    letter-spacing:.06em;
-    vertical-align:2px;
-  }
-  .req{background:var(--green);color:var(--paper);}
-  .opt{background:#EFE9DB;color:#6F6752;}
+/* ---------- Steps ---------- */
+.steps{margin-top:36px;padding:34px 16px 30px;color:#F8F4E8;background:linear-gradient(170deg,#24503e 0%,#1f4536 60%,#1a3c2f 100%)}
+.steps .eyebrow{color:var(--gold-soft)}
+.steps .section-title{color:#FBF7EC}
+.step-list{list-style:none;margin:20px auto 0;padding:0;max-width:480px}
+.step-list li{display:flex;align-items:flex-start;gap:13px;padding:15px 0;border-top:1px solid rgba(248,244,232,.14)}
+.step-list li:last-child{padding-bottom:2px}
+.step-no{flex:0 0 auto;min-width:56px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1c4032;background:var(--gold-soft);border-radius:6px;padding:4px 7px;margin-top:2px;line-height:1.5}
+.step-body{min-width:0}
+.step-body strong{display:block;font-family:var(--serif);font-size:15.5px;font-weight:700;color:#FBF7EC;line-height:1.55}
+.step-body p{margin:3px 0 0;font-size:12.5px;line-height:1.75;color:#C6BEA4}
 
-  input[type="text"],
-  input[type="email"],
-  select{
-    width:100%;
-    min-height:var(--tap);
-    padding:12px 14px;
-    font-family:inherit;
-    font-size:1.05rem;
-    line-height:1.5;
-    color:var(--ink);
-    background:var(--paper);
-    border:1.5px solid var(--line);
-    border-radius:10px;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  input::placeholder{color:#A9A294;font-size:.98rem;}
-  input[type="text"]:focus,
-  input[type="email"]:focus,
-  select:focus{
-    border-color:var(--green);
-    box-shadow:0 0 0 3px rgba(44,74,62,.12);
-    outline:none;
-  }
-  select{
-    appearance:none;
-    -webkit-appearance:none;
-    padding-right:46px;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1l6 6 6-6' fill='none' stroke='%23B8A27A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-    background-repeat:no-repeat;
-    background-position:right 16px center;
-  }
-  select:disabled{color:#A9A294;background-color:#F2EEE4;}
+/* ---------- FAQ ---------- */
+.faq-list{margin-top:18px}
+.faq details{background:var(--cream);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:9px;padding:15px 16px;font-size:14px;font-weight:700;color:var(--green);line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq summary .q{flex:0 0 auto;font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px;line-height:1.5}
+.faq summary .qt{flex:1 1 auto;min-width:0}
+.faq summary::after{content:"+";flex:0 0 auto;margin-left:2px;color:var(--gold);font-size:19px;font-weight:400;line-height:1.2}
+.faq details[open] summary::after{content:"−"}
+.faq .a{margin:0;padding:0 16px 16px 40px;font-size:13px;color:#4A483E;line-height:1.85}
 
-  .field__hint{
-    margin:8px 0 0;
-    font-size:.88rem;
-    line-height:1.75;
-    color:var(--muted);
-  }
-  .field__hint b{color:var(--green);}
-  .field__error{
-    display:none;
-    margin:8px 0 0;
-    font-size:.9rem;
-    font-weight:600;
-    line-height:1.7;
-    color:var(--alert);
-  }
-  .field.has-error .field__error{display:block;}
-  .field.has-error input[type="text"],
-  .field.has-error input[type="email"],
-  .field.has-error select{
-    border-color:var(--alert);
-    background:#FDF5F2;
-  }
+/* ---------- Apply / Form ---------- */
+.apply{padding:38px 16px 0}
+.apply-head{text-align:center;margin-bottom:18px}
+.apply-lead{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px 17px 22px;margin:0 0 14px;box-shadow:0 12px 26px -24px rgba(31,69,54,.5)}
+.card-head{display:flex;align-items:baseline;gap:9px;margin:0 0 2px}
+.card-num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.card-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green);margin:0;line-height:1.5}
 
-  .row{display:flex;flex-wrap:nowrap;gap:10px;}
-  .row>*{flex:1 1 0;min-width:0;}
-  .row--date>*:first-child{flex:1.5 1 0;}
-  .row--time>*{flex:1 1 0;}
-  .row select{width:100%;padding-right:34px;background-position:right 12px center;}
-  .row__cell{position:relative;}
-  .row__unit{
-    margin:6px 0 0;
-    font-size:.82rem;
-    color:var(--muted);
-    text-align:center;
-  }
+.field{margin:18px 0 0;padding:0;border:0;min-width:0}
+.card-head + .field{margin-top:14px}
+.lbl{display:block;font-size:14px;font-weight:700;color:var(--green);line-height:1.55;margin:0 0 7px;padding:0}
+legend.lbl{width:100%}
+.req{display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 6px;border-radius:5px;background:#F4E3DA;color:var(--burgundy);font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.6}
+.tag-opt{display:inline-block;margin-left:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5}
+.hint{margin:7px 0 0;font-size:12px;color:#8A8474;line-height:1.7}
+.hint b{color:var(--green);font-weight:700}
 
-  /* ---------- choice cards (radio) ---------- */
-  .choices{display:grid;gap:12px;}
-  .choice{
-    position:relative;
-    display:flex;
-    align-items:center;
-    gap:14px;
-    min-height:66px;
-    padding:14px 16px;
-    background:var(--paper);
-    border:1.5px solid var(--line);
-    border-radius:12px;
-    cursor:pointer;
-    transition:border-color .15s ease, background .15s ease;
-  }
-  .choice input{
-    position:absolute;
-    width:1px;height:1px;
-    opacity:0;
-    pointer-events:none;
-  }
-  .choice__dot{
-    flex:0 0 24px;
-    width:24px;height:24px;
-    border:2px solid #C9C1AF;
-    border-radius:50%;
-    background:#fff;
-    transition:border-color .15s ease, box-shadow .15s ease;
-  }
-  .choice.is-checked{border-color:var(--green);background:var(--green-soft);}
-  .choice.is-checked .choice__dot{
-    border-color:var(--green);
-    box-shadow:inset 0 0 0 6px #fff, inset 0 0 0 14px var(--green);
-  }
-  .choice.is-checked .choice__text{font-weight:600;}
-  .choice input:focus-visible ~ .choice__dot{outline:3px solid rgba(44,74,62,.35);outline-offset:2px;}
-  .choice__text{font-size:1.05rem;}
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"],input[type="time"],select,textarea{
+  display:block;width:100%;margin:0;padding:13px 14px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);
+  background:#FFFEF9;border:1px solid #D9CEB6;border-radius:10px;box-shadow:none;appearance:none;-webkit-appearance:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f4536' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
+input[type="date"],input[type="time"]{min-height:50px}
+textarea{min-height:84px;resize:vertical}
+::placeholder{color:#A9A290;opacity:1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,146,90,.22)}
+input:disabled{background:#F0EBDF;color:#98927F}
+select:invalid{color:#A9A290}
 
-  /* ---------- check rows ---------- */
-  .checks{display:grid;gap:12px;}
-  .check{
-    display:flex;
-    align-items:flex-start;
-    gap:14px;
-    min-height:66px;
-    padding:15px 16px;
-    background:var(--paper);
-    border:1.5px solid var(--line);
-    border-radius:12px;
-    cursor:pointer;
-    transition:border-color .15s ease, background .15s ease;
-  }
-  .check.is-checked{border-color:var(--green);background:var(--green-soft);}
-  .check input{
-    flex:0 0 26px;
-    width:26px;height:26px;
-    margin:1px 0 0;
-    accent-color:var(--green);
-    cursor:pointer;
-  }
-  .check__text{font-size:.98rem;line-height:1.75;}
-  .check.has-error{border-color:var(--alert);background:#FDF5F2;}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices-row{flex-direction:row}
+.choices-row .choice{flex:1 1 0}
+.choice{position:relative;display:block;margin:0}
+.choice input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0}
+.choice span{display:flex;align-items:center;gap:10px;min-height:50px;padding:11px 13px;border:1px solid #D9CEB6;border-radius:11px;background:#FFFEF9;font-size:14.5px;font-weight:500;color:#3C3A31;line-height:1.5;transition:border-color .15s ease,background .15s ease}
+.choice span::before{content:"";flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #C2B79D;background:#fff;transition:border .15s ease}
+.choice input:checked + span{border-color:var(--green);background:var(--green-tint);color:var(--green);font-weight:700;box-shadow:inset 0 0 0 1px var(--green)}
+.choice input:checked + span::before{border:5.5px solid var(--green)}
+.choice input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
 
-  /* ---------- disclosure (旧暦) ---------- */
-  .disclosure{
-    margin-top:6px;
-    padding:0 16px;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:12px;
-  }
-  .disclosure>summary{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    min-height:var(--tap);
-    padding:15px 0;
-    font-size:.96rem;
-    font-weight:600;
-    color:var(--green);
-    cursor:pointer;
-    list-style:none;
-  }
-  .disclosure>summary::-webkit-details-marker{display:none;}
-  .disclosure>summary::after{
-    content:"";
-    flex:0 0 10px;
-    width:10px;height:10px;
-    border-right:2px solid var(--gold);
-    border-bottom:2px solid var(--gold);
-    transform:rotate(45deg) translateY(-2px);
-    transition:transform .2s ease;
-  }
-  .disclosure[open]>summary::after{transform:rotate(-135deg) translateY(-2px);}
-  .disclosure__body{padding:2px 0 20px;border-top:1px solid #EFE9DB;}
+.time-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.time-row input[type="time"]{flex:1 1 150px;min-width:0}
+.chk-inline{display:flex;align-items:center;gap:7px;flex:1 1 auto;font-size:13px;font-weight:700;color:var(--green);cursor:pointer;margin:0;line-height:1.5}
+.chk-inline input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--green)}
+.field-sub{margin-top:12px}
 
-  /* ---------- notes ---------- */
-  .note{
-    margin:16px 0 0;
-    padding:13px 15px;
-    background:#F0EDE2;
-    border-left:3px solid var(--gold);
-    border-radius:0 8px 8px 0;
-    font-size:.88rem;
-    line-height:1.8;
-    color:#4C483F;
-  }
-  .note b{color:var(--green);}
+.chk{display:flex;align-items:flex-start;gap:10px;margin:13px 0 0;font-size:13px;line-height:1.75;color:#44423A;cursor:pointer}
+.chk:first-of-type{margin-top:12px}
+.chk input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)}
+.chk b{color:var(--green);font-weight:700}
 
-  /* ---------- buttons ---------- */
-  .actions{display:grid;gap:12px;margin-top:30px;}
-  .actions--sticky{
-    position:sticky;
-    bottom:0;
-    margin:30px -20px 0;
-    padding:14px 20px calc(16px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,var(--ivory) 76%,rgba(245,242,235,.85) 92%,rgba(245,242,235,0));
-  }
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    min-height:var(--tap);
-    padding:14px 20px;
-    font-family:inherit;
-    font-size:1.05rem;
-    font-weight:600;
-    letter-spacing:.04em;
-    border-radius:12px;
-    border:1.5px solid transparent;
-    cursor:pointer;
-    transition:transform .06s ease, filter .15s ease, background .15s ease;
-  }
-  .btn:active{transform:translateY(1px);}
-  .btn--primary{background:var(--green);color:var(--paper);}
-  .btn--primary:hover{filter:brightness(1.08);}
-  .btn--primary:disabled{opacity:.6;cursor:default;}
-  .btn--ghost{background:transparent;border-color:#CBC3B1;color:var(--green);}
-  .btn--wide{width:100%;}
-  .btn__arrow{font-size:.9em;color:var(--paper);}
+.submit{display:block;width:100%;margin:4px 0 0;padding:17px 16px;border:0;border-radius:14px;background:linear-gradient(160deg,#265440 0%,#1f4536 100%);color:#FBF7EC;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;line-height:1.4;cursor:pointer;box-shadow:0 14px 24px -16px rgba(31,69,54,.75);transition:transform .15s ease}
+.submit:active{transform:translateY(1px)}
+.submit:disabled{opacity:.62;cursor:default}
+.error{display:none;margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#F8E7E3;color:var(--burgundy);font-size:13px;line-height:1.7;text-align:center}
+.inquiry{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.8}
+.inquiry a{color:var(--green);font-weight:700}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
 
-  /* ---------- confirm ---------- */
-  #confirmScreen,#doneScreen{padding-top:24px;}
-  body.state-confirm .masthead,
-  body.state-done .masthead{display:none;}
-  body.state-confirm .preview-banner{margin-top:20px;}
-  body.state-done #previewBanner{display:none;}
-  .summary{
-    margin:0;
-    padding:6px 18px;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-  }
-  .summary__row{
-    display:grid;
-    grid-template-columns:1fr auto;
-    grid-template-areas:"dt btn" "dd btn";
-    column-gap:14px;
-    padding:15px 0;
-    border-bottom:1px dotted var(--line);
-  }
-  .summary__row:last-child{border-bottom:none;}
-  .summary dt{
-    grid-area:dt;
-    font-size:.82rem;
-    line-height:1.6;
-    color:var(--muted);
-  }
-  .summary dd{
-    grid-area:dd;
-    margin:2px 0 0;
-    font-size:1rem;
-    font-weight:600;
-    line-height:1.65;
-    text-align:left;
-    overflow-wrap:anywhere;
-  }
-  .summary dd small{display:block;margin-top:2px;font-weight:400;color:var(--muted);font-size:.8rem;}
-  .summary__edit{
-    grid-area:btn;
-    align-self:center;
-    padding:7px 12px;
-    font-family:inherit;
-    font-size:.78rem;
-    font-weight:600;
-    color:var(--green);
-    background:transparent;
-    border:1px solid #CBC3B1;
-    border-radius:99px;
-    cursor:pointer;
-  }
-  .summary__edit:hover{border-color:var(--green);}
+.done{display:none;background:var(--cream);border:1px solid var(--gold-line);border-radius:20px;padding:30px 22px;margin:0 0 14px;text-align:center;box-shadow:0 16px 30px -24px rgba(31,69,54,.5)}
+.done .mark{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--green);color:#F8F4E8;font-size:24px;line-height:52px;font-weight:700}
+.done h2{font-family:var(--serif);font-size:20px;color:var(--green);margin:0 0 12px;line-height:1.5}
+.done-lead{font-size:15px;font-weight:700;color:#2F2D26;line-height:1.75;margin:0 0 10px !important}
+.done p{font-size:13.5px;color:#4C4A40;line-height:1.9;margin:8px 0}
+.done a{color:var(--green);font-weight:700}
+.done h2:focus{outline:none}
 
-  /* ---------- done ---------- */
-  .done{padding:44px 0 20px;text-align:center;}
-  .done__mark{
-    width:64px;height:64px;
-    margin:0 auto 22px;
-    border:1.5px solid var(--gold);
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    color:var(--gold);
-    font-size:1.5rem;
-  }
-  .done h2{margin:0 0 16px;font-size:1.3rem;color:var(--green);line-height:1.7;text-wrap:balance;}
-  .done p{margin:0 auto 14px;max-width:23em;font-size:.98rem;line-height:1.95;color:#4C483F;text-wrap:pretty;}
-  .done .done__box{
-    margin:26px 0 0;
-    padding:18px;
-    text-align:left;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:12px;
-    font-size:.9rem;
-    line-height:1.85;
-    color:#4C483F;
-  }
-  .done .done__box b{color:var(--green);}
+.foot{margin:32px 16px 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:#918A77;line-height:1.9}
+.foot strong{font-family:var(--serif);color:var(--green);letter-spacing:.06em;font-weight:700;font-size:12.5px}
 
-  .footer{
-    margin:38px 0 0;
-    padding-top:18px;
-    border-top:1px solid var(--line);
-    font-size:.78rem;
-    line-height:1.8;
-    color:#8A8477;
-    text-align:center;
-    text-wrap:pretty;
-  }
-
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-
-  .visually-hidden{
-    position:absolute;
-    width:1px;height:1px;
-    margin:-1px;padding:0;
-    overflow:hidden;
-    clip:rect(0 0 0 0);
-    white-space:nowrap;
-    border:0;
-  }
-
-  @media (max-width:400px){
-    body{font-size:17px;}
-    .app{padding:0 16px 40px;}
-    .masthead h1{font-size:1.3rem;}
-    .row--date>*:first-child{flex:1.35 1 0;}
-    .row select{padding-right:30px;background-position:right 10px center;font-size:1rem;}
-    .actions--sticky{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none !important;animation:none !important;}
-  }
-
-  /* 印刷・PDF確認用（1画面分をA4幅に収める） */
-  @media print{
-    body{background:#fff;}
-    .actions--sticky{position:static;background:none;margin:30px 0 0;}
-    .btn{box-shadow:none;}
-  }
+@media (min-width:520px){
+  .features{gap:6px 14px}
+  .steps{border-radius:0 0 24px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="page">
 
-  <header class="masthead">
-    <p class="masthead__kicker">Private Reading</p>
-    <h1 class="serif">鑑定書の作成に必要な情報を<br />ご入力ください</h1>
-    <p class="masthead__lede">
-      ご購入ありがとうございます。以下の情報をもとに、あなた専用の鑑定書を作成し、24時間以内にメールでお送りいたします。入力は3分ほどで完了します。
-    </p>
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-card">
+      <p class="brand"><span class="star" aria-hidden="true">✦</span><span>四柱ノート（SAJUNOTE）</span><span class="star" aria-hidden="true">✦</span></p>
+
+      <ul class="layer-pills" aria-label="三つの視点">
+        <li>星座</li><li class="sep" aria-hidden="true">×</li>
+        <li>四柱推命</li><li class="sep" aria-hidden="true">×</li>
+        <li>16タイプ（MBTI）</li>
+      </ul>
+
+      <h1>星座 × 四柱推命 × 16タイプで<br>読みほどく、あなただけの鑑定書</h1>
+      <p class="hero-sub">余白ばかりの分厚い本ではなく、必要な答えだけを凝縮。<br>フォーム送信後24時間以内にPDFをお届けします。</p>
+
+      <div class="hero-three">
+        <div><b>星座</b><span>外側の顔 ― 人から見える第一印象</span></div>
+        <div><b>四柱推命</b><span>生まれ持ったエネルギー ― 命式と運気の巡り</span></div>
+        <div><b>16タイプ</b><span>ふだんの行動 ― 実際の思考と行動のクセ</span></div>
+        <em>三つを重ねると、「なぜそう動くのか」まで見えてきます。</em>
+      </div>
+
+      <a class="cta" href="#apply">入力フォームへ ↓</a>
+      <ul class="hero-points">
+        <li>買い切り 4,980円</li>
+        <li>24時間以内にPDFお届け</li>
+        <li>個人情報は30日以内に削除</li>
+      </ul>
+    </div>
   </header>
 
-  <p class="preview-banner" id="previewBanner" hidden>
-    <strong>プレビュー表示</strong>　送信先が未設定のため、この画面からは実際に送信されません。内容の確認用としてご利用ください。
-  </p>
-
-  <div class="progress" id="progress">
-    <div class="progress__meta">
-      <span>入力ステップ</span>
-      <span><b id="progressNow">1</b> / 7</span>
+  <!-- ============ THREE LAYERS ============ -->
+  <section class="section layers" id="layers" aria-labelledby="layersTitle">
+    <span class="eyebrow">THREE LAYERS</span>
+    <h2 class="section-title" id="layersTitle">三つの視点を、ひとつに重ねる</h2>
+    <p class="section-note">占いを一度で終わらせず、同じあなたを三方向から読みます。</p>
+    <div class="layer-list">
+      <article class="layer-card">
+        <div class="layer-head"><span class="layer-no">01</span><h3>星座<span class="layer-en">Western Astrology</span></h3></div>
+        <p class="layer-role">外側の顔・第一印象</p>
+        <p class="layer-desc">太陽星座から、人から見える雰囲気と、本来の輝き方を読みます。言葉にしていない本音の出方も、ここに表れます。</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-head"><span class="layer-no">02</span><h3>四柱推命<span class="layer-en">Four Pillars</span></h3></div>
+        <p class="layer-role">生まれ持ったエネルギー</p>
+        <p class="layer-desc">生年月日と出生時刻から命式を立て、性格の型・才能・気の偏り・10年ごとの運気の巡りを読みます。</p>
+      </article>
+      <article class="layer-card">
+        <div class="layer-head"><span class="layer-no">03</span><h3>16タイプ（MBTI）<span class="layer-en">16 Types</span></h3></div>
+        <p class="layer-role">ふだんの行動・思考のクセ</p>
+        <p class="layer-desc">日々の選択や人づきあいで表れる、実際の行動のクセを重ねます。タイプが未入力でも、命式から推定して読みます。</p>
+      </article>
     </div>
-    <div class="progress__track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-labelledby="progressNow" id="progressBar">
-      <div class="progress__fill" id="progressFill"></div>
+    <p class="layer-note">星座だけ、四柱推命だけでは出てこない<b>「なぜそう動くのか」</b>まで、一冊でつながります。</p>
+  </section>
+
+  <!-- ============ PRODUCT ============ -->
+  <section class="section" id="product" aria-labelledby="productTitle">
+    <span class="eyebrow">REPORT</span>
+    <h2 class="section-title" id="productTitle">鑑定書のご案内</h2>
+    <p class="section-note">三層分析を土台に、一年の流れまで一冊に。</p>
+    <article class="product">
+      <span class="ribbon">おすすめ</span>
+      <span class="tier">PREMIUM</span>
+      <h3>プレミアム鑑定書（全26ページ）</h3>
+      <p class="desc">星座 × 四柱推命 × 16タイプの三層分析から、10年大運・2027年の12ヶ月運まで。あなた専用に作成するA4・PDFの鑑定書です。</p>
+      <ul class="features">
+        <li>星座×四柱推命×16タイプ三層分析</li>
+        <li>10年大運（転換点マップ）</li>
+        <li>2027年 12ヶ月の月運</li>
+        <li>厄年・人生の流れ</li>
+        <li>相性・転機マップ</li>
+        <li>ご質問2件への回答</li>
+      </ul>
+      <p class="price"><strong>4,980</strong><span>円</span></p>
+      <p class="price-note">税込・買い切り／追加料金なし／A4・全26ページ・日本語PDF</p>
+    </article>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="steps" aria-labelledby="stepsTitle">
+    <span class="eyebrow">HOW TO ORDER</span>
+    <h2 class="section-title" id="stepsTitle">ご注文の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <span class="step-no">STEP 1</span>
+        <div class="step-body">
+          <strong>ご購入</strong>
+          <p id="step1Text">販売ページ（Dodo Payments / BOOTH）でお支払いください。決済後にご注文番号が発行されます。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">STEP 2</span>
+        <div class="step-body">
+          <strong>フォーム入力</strong>
+          <p>このページのフォームに、お名前・生年月日・出生時刻・出生地などをご記入ください。3分ほどで完了します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">STEP 3</span>
+        <div class="step-body">
+          <strong>24時間以内にメールでPDFお届け</strong>
+          <p>ご注文とご入力内容を照合のうえ、24時間以内にご入力のメールアドレスへ鑑定書PDFをお届けします。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title" id="faqTitle">よくあるご質問</h2>
+    <div class="faq-list">
+      <details>
+        <summary><span class="q">Q</span><span class="qt">出生時刻が分からない場合は？</span></summary>
+        <p class="a">フォームの「出生時刻が分からない（三柱で作成）」にチェックを入れてください。時柱を除いた三柱（年柱・月柱・日柱）で作成し、時柱が入っていないことを鑑定書にも明記します。</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">16タイプ（MBTI）が分からない場合は？</span></summary>
+        <p class="a">未入力のままで大丈夫です。「わからない・未入力」を選んでいただくと、四柱推命の命式からタイプを推定し、三層分析としてお読みします。あとから分かった場合は、作成開始前までにご連絡ください。</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">鑑定書はいつ届きますか？</span></summary>
+        <p class="a">フォームの送信後24時間以内に、ご入力のメールアドレスへPDFをお送りします。メールが見当たらない場合は、迷惑メールフォルダもあわせてご確認ください。</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">返金・キャンセルはできますか？</span></summary>
+        <p class="a" id="faqRefund">作成を開始する前であれば全額返金いたします。作成開始後は返金をお受けできませんが、ファイルに不備がある場合は作り直してお送りします。</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">個人情報はどう扱われますか？</span></summary>
+        <p class="a">ご入力いただいた情報は鑑定書の作成とお届けにのみ使用し、お届け後30日以内に削除します。決済情報（カード番号など）を当方が保管することはありません。</p>
+      </details>
     </div>
-  </div>
+  </section>
 
-  <form id="form" novalidate autocomplete="on">
+  <!-- ============ APPLY ============ -->
+  <section class="apply" id="apply" aria-labelledby="applyTitle">
+    <div class="apply-head">
+      <span class="eyebrow">APPLY</span>
+      <h2 class="section-title" id="applyTitle">鑑定書作成フォーム</h2>
+      <p class="apply-lead">ご記入いただいた内容をもとに、あなた専用の鑑定書を作成します。</p>
+    </div>
 
-    <!-- STEP 1 : お名前 -->
-    <section class="step is-active" data-step="1" aria-labelledby="step1-title">
-      <p class="step__index">STEP 1</p>
-      <h2 class="serif" id="step1-title" tabindex="-1">お名前</h2>
-      <p class="step__lede">鑑定書に記載するお名前をご入力ください。</p>
+    <div class="done" id="doneScreen" role="status" aria-live="polite">
+      <div class="mark" aria-hidden="true">✓</div>
+      <h2 tabindex="-1">送信ありがとうございました</h2>
+      <p class="done-lead">ご入力を受け付けました。ご注文内容を確認のうえ、作成を開始します。</p>
+      <p>確認がとれしだい、<strong>24時間以内</strong>にご入力のメールアドレスへ鑑定書PDFをお届けします。</p>
+      <p>メールが見当たらない場合は、迷惑メールフォルダもご確認ください。<br>お問い合わせ：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+    </div>
 
-      <div class="field" data-field="name">
-        <label class="field__label" for="name">お名前（鑑定書に記載するお名前）<span class="req">必須</span></label>
-        <input id="name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="山田 花子" />
-        <p class="field__hint">例）山田 花子</p>
-        <p class="field__error" role="alert"></p>
-      </div>
-    </section>
-
-    <!-- STEP 2 : メールアドレス -->
-    <section class="step" data-step="2" aria-labelledby="step2-title">
-      <p class="step__index">STEP 2</p>
-      <h2 class="serif" id="step2-title" tabindex="-1">メールアドレス</h2>
-      <p class="step__lede">ご注文者様のメールアドレスとご注文番号をご入力ください。照合の確認がとれてから、鑑定書の作成を開始いたします。</p>
-
-      <div class="field" data-field="email">
-        <label class="field__label" for="email">メールアドレス<span class="req">必須</span></label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com" />
-        <p class="field__error" role="alert"></p>
+    <form id="orderForm" action="https://api.web3forms.com/submit" method="POST" autocomplete="on">
+      <input type="hidden" name="access_key" value="99d5b542-9498-4472-8f0f-9a806759db1d">
+      <input type="hidden" name="subject" value="【四柱ノート】鑑定書ご入力">
+      <input type="hidden" name="from_name" value="四柱ノート">
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Webサイト</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <div class="field" data-field="emailConfirm">
-        <label class="field__label" for="emailConfirm">メールアドレス（確認のため、もう一度ご入力ください）<span class="req">必須</span></label>
-        <input id="emailConfirm" name="emailConfirm" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="you@example.com" />
-        <p class="field__error" role="alert"></p>
-      </div>
+      <!-- 01 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">01</span><h3 class="card-title">ご注文とお名前</h3></div>
 
-      <div class="field" data-field="order">
-        <label class="field__label" for="order">ご注文番号<span class="req">必須</span></label>
-        <input id="order" name="order" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="例）12345678" />
-        <p class="field__hint" id="orderChannelHint">ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>BOOTHのご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。</p>
-        <p class="field__error" role="alert"></p>
-      </div>
-
-      <div class="note">
-        携帯電話のアドレス（@docomo.ne.jp、@ezweb.ne.jp、@softbank.ne.jp など）は、迷惑メール設定により鑑定書が届かないことがあります。パソコンのアドレスか、受信設定をご確認のうえお進みください。
-      </div>
-    </section>
-
-    <!-- STEP 3 : 性別 -->
-    <section class="step" data-step="3" aria-labelledby="step3-title">
-      <p class="step__index">STEP 3</p>
-      <h2 class="serif" id="step3-title" tabindex="-1">性別</h2>
-      <p class="step__lede">大運（10年ごとの流れ）の計算に使用します。</p>
-
-      <div class="field" data-field="gender">
-        <div class="choices" role="radiogroup" aria-labelledby="step3-title">
-          <label class="choice">
-            <input type="radio" name="gender" value="female" />
-            <span class="choice__dot" aria-hidden="true"></span>
-            <span class="choice__text">女性</span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="gender" value="male" />
-            <span class="choice__dot" aria-hidden="true"></span>
-            <span class="choice__text">男性</span>
-          </label>
+        <div class="field">
+          <label class="lbl" for="order_number">ご注文番号<span class="req">必須</span></label>
+          <input type="text" id="order_number" name="order_number" required inputmode="numeric" autocomplete="off" placeholder="例）12345678">
+          <p class="hint" id="orderChannelHint">ご購入時にお知らせしたご注文番号をご入力ください。<b>BOOTHのご注文者メールアドレスと照合し、確認がとれてから作成を開始します。</b></p>
         </div>
-        <p class="field__hint">命理学では、性別によって大運の巡り方が変わります。</p>
-        <p class="field__error" role="alert"></p>
-      </div>
-    </section>
 
-    <!-- STEP 4 : 生年月日 -->
-    <section class="step" data-step="4" aria-labelledby="step4-title">
-      <p class="step__index">STEP 4</p>
-      <h2 class="serif" id="step4-title" tabindex="-1">生年月日</h2>
-      <p class="step__lede">多くの方は西暦（グレゴリオ暦）のままで大丈夫です。</p>
+        <div class="field">
+          <label class="lbl" for="name">鑑定書に記載するお名前<span class="req">必須</span><span class="tag-opt">ニックネーム可</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="例）山田 花子">
+          <p class="hint">表紙に記載するお名前です。ふだんお使いのお名前でも構いません。</p>
+        </div>
 
-      <div class="field" data-field="solar">
-        <span class="field__label" id="solarLabel">西暦（グレゴリオ暦）でお生まれの方<span class="req">必須</span></span>
-        <div class="row row--date" role="group" aria-labelledby="solarLabel">
-          <select id="solarYear" name="solarYear" aria-label="生まれた年（西暦）"></select>
-          <select id="solarMonth" name="solarMonth" aria-label="生まれた月"></select>
-          <select id="solarDay" name="solarDay" aria-label="生まれた日"></select>
+        <div class="field">
+          <label class="lbl" for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+          <p class="hint">鑑定書PDFをお送りするアドレスです。入力の誤りがないかご確認ください。携帯電話のアドレス（@docomo.ne.jp、@ezweb.ne.jp、@softbank.ne.jp など）は、迷惑メール設定で届かないことがあります。</p>
         </div>
-        <div class="row row--date" aria-hidden="true">
-          <p class="row__unit">年</p>
-          <p class="row__unit">月</p>
-          <p class="row__unit">日</p>
-        </div>
-        <p class="field__error" role="alert"></p>
+
+        <fieldset class="field">
+          <legend class="lbl">性別<span class="req">必須</span><span class="tag-opt">大運の計算に使用</span></legend>
+          <div class="choices choices-row">
+            <label class="choice"><input type="radio" name="gender" value="female" required><span>女性</span></label>
+            <label class="choice"><input type="radio" name="gender" value="male"><span>男性</span></label>
+          </div>
+          <p class="hint">命理学では、性別によって大運の巡り方が変わります。</p>
+        </fieldset>
       </div>
 
-      <details class="disclosure" id="lunarDisclosure">
-        <summary>旧暦でお生まれの方はこちら</summary>
-        <div class="disclosure__body">
-          <div class="field" data-field="lunar">
-            <label class="check" style="margin-bottom:16px;">
-              <input type="checkbox" id="lunarToggle" name="lunarToggle" />
-              <span class="check__text"><b>旧暦（太陰暦）で入力する</b><br />チェックを入れると、下の旧暦の欄が使えます。</span>
-            </label>
+      <!-- 02 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">02</span><h3 class="card-title">生年月日・出生時刻・出生地</h3></div>
 
-            <span class="field__label" id="lunarLabel">旧暦の生年月日<span class="req">必須</span></span>
-            <div class="row row--date" role="group" aria-labelledby="lunarLabel">
-              <select id="lunarYear" name="lunarYear" aria-label="旧暦の年"></select>
-              <select id="lunarMonth" name="lunarMonth" aria-label="旧暦の月"></select>
-              <select id="lunarDay" name="lunarDay" aria-label="旧暦の日"></select>
-            </div>
-            <div class="row row--date" aria-hidden="true">
-              <p class="row__unit">年</p>
-              <p class="row__unit">月</p>
-              <p class="row__unit">日</p>
-            </div>
+        <fieldset class="field">
+          <legend class="lbl">暦の種類<span class="req">必須</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="calendar" value="solar" required><span>西暦（グレゴリオ暦）</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="lunar"><span>旧暦（太陰暦）</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="lunar_leap"><span>旧暦（閏月生まれ）</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="unknown"><span>わからない</span></label>
+          </div>
+          <p class="hint">多くの方は「西暦」のままで大丈夫です。旧暦は韓国の旧暦をもとに換算します（日本の旧暦と月の始まりが1日ずれる場合があります）。</p>
+        </fieldset>
 
-            <label class="check" style="margin-top:14px;">
-              <input type="checkbox" id="lunarLeap" name="lunarLeap" />
-              <span class="check__text">閏月（うるうづき）生まれ</span>
-            </label>
+        <div class="field">
+          <label class="lbl" for="birth_date">生年月日<span class="req">必須</span></label>
+          <input type="date" id="birth_date" name="birth_date" required min="1900-01-01" max="2026-12-31">
+          <p class="hint" id="birthDateHint">西暦でお選びください。旧暦を選んだ場合は、旧暦の年月日をそのままご入力ください。</p>
+        </div>
 
-            <p class="field__hint">旧暦は<b>韓国の旧暦</b>を基準に換算いたします。日本の旧暦とは月の始まりが1日ずれる場合があります。</p>
-            <p class="field__error" role="alert"></p>
+        <div class="field">
+          <label class="lbl" for="birth_time">出生時刻<span class="req" id="timeReq">必須</span><span class="tag-opt">だいたいで構いません</span></label>
+          <div class="time-row">
+            <input type="time" id="birth_time" name="birth_time">
+            <label class="chk-inline" for="birth_time_unknown"><input type="checkbox" id="birth_time_unknown" name="birth_time_unknown" value="yes">不明（三柱で作成）</label>
+          </div>
+          <p class="hint" id="timeHint">出生時刻が分からない場合は「不明（三柱で作成）」にチェックを入れてください。時柱を除いた三柱で作成します。</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="place">出生地<span class="req">必須</span></label>
+          <select id="place" name="place" required>
+            <option value="" disabled selected>お選びください</option>
+            <option value="sapporo">札幌</option>
+            <option value="aomori">青森</option>
+            <option value="morioka">盛岡</option>
+            <option value="sendai">仙台</option>
+            <option value="akita">秋田</option>
+            <option value="yamagata">山形</option>
+            <option value="fukushima">福島</option>
+            <option value="mito">水戸</option>
+            <option value="utsunomiya">宇都宮</option>
+            <option value="maebashi">前橋</option>
+            <option value="saitama">さいたま</option>
+            <option value="chiba">千葉</option>
+            <option value="tokyo">東京</option>
+            <option value="yokohama">横浜</option>
+            <option value="niigata">新潟</option>
+            <option value="toyama">富山</option>
+            <option value="kanazawa">金沢</option>
+            <option value="fukui">福井</option>
+            <option value="kofu">甲府</option>
+            <option value="nagano">長野</option>
+            <option value="gifu">岐阜</option>
+            <option value="shizuoka">静岡</option>
+            <option value="nagoya">名古屋</option>
+            <option value="tsu">津</option>
+            <option value="otsu">大津</option>
+            <option value="kyoto">京都</option>
+            <option value="osaka">大阪</option>
+            <option value="kobe">神戸</option>
+            <option value="nara">奈良</option>
+            <option value="wakayama">和歌山</option>
+            <option value="tottori">鳥取</option>
+            <option value="matsue">松江</option>
+            <option value="okayama">岡山</option>
+            <option value="hiroshima">広島</option>
+            <option value="yamaguchi">山口</option>
+            <option value="tokushima">徳島</option>
+            <option value="takamatsu">高松</option>
+            <option value="matsuyama">松山</option>
+            <option value="kochi">高知</option>
+            <option value="fukuoka">福岡</option>
+            <option value="saga">佐賀</option>
+            <option value="nagasaki">長崎</option>
+            <option value="kumamoto">熊本</option>
+            <option value="oita">大分</option>
+            <option value="miyazaki">宮崎</option>
+            <option value="kagoshima">鹿児島</option>
+            <option value="naha">那覇</option>
+            <option value="other">その他（海外・上記にない市区町村）</option>
+          </select>
+          <p class="hint">都道府県庁所在地を目安にお選びください。出生地は時刻補正（経度）にのみ使用します。</p>
+          <div class="field field-sub" id="placeOtherWrap" hidden>
+            <label class="lbl" for="place_other">出生地を入力<span class="req">必須</span></label>
+            <input type="text" id="place_other" name="place_other" placeholder="例）神奈川県藤沢市／韓国・ソウル／台湾・台北">
+            <p class="hint">市区町村名や国名をご記入ください。分かる範囲で構いません。</p>
           </div>
         </div>
-      </details>
-    </section>
+      </div>
 
-    <!-- STEP 5 : 出生時刻 -->
-    <section class="step" data-step="5" aria-labelledby="step5-title">
-      <p class="step__index">STEP 5</p>
-      <h2 class="serif" id="step5-title" tabindex="-1">出生時刻</h2>
-      <p class="step__lede">お生まれになった時刻を、だいたいで構いませんのでご選択ください。</p>
+      <!-- 03 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">03</span><h3 class="card-title">三層分析のヒント</h3></div>
 
-      <div class="field" data-field="time">
-        <span class="field__label" id="timeLabel">出生時刻<span class="req">必須</span></span>
-        <div class="row row--time" role="group" aria-labelledby="timeLabel">
-          <select id="timeHour" name="timeHour" aria-label="時"></select>
-          <select id="timeMinute" name="timeMinute" aria-label="分"></select>
+        <div class="field">
+          <label class="lbl" for="mbti">16タイプ（MBTI）<span class="tag-opt">任意</span></label>
+          <select id="mbti" name="mbti">
+            <option value="">わからない・未入力（四柱推命ベースで推定）</option>
+            <option value="ISTJ">ISTJ</option>
+            <option value="ISFJ">ISFJ</option>
+            <option value="INFJ">INFJ</option>
+            <option value="INTJ">INTJ</option>
+            <option value="ISTP">ISTP</option>
+            <option value="ISFP">ISFP</option>
+            <option value="INFP">INFP</option>
+            <option value="INTP">INTP</option>
+            <option value="ESTP">ESTP</option>
+            <option value="ESFP">ESFP</option>
+            <option value="ENFP">ENFP</option>
+            <option value="ENTP">ENTP</option>
+            <option value="ESTJ">ESTJ</option>
+            <option value="ESFJ">ESFJ</option>
+            <option value="ENFJ">ENFJ</option>
+            <option value="ENTJ">ENTJ</option>
+          </select>
+          <p class="hint">分かっている場合はお選びください。未入力の場合は、四柱推命の命式からタイプを推定して三層分析に反映します。</p>
         </div>
-        <div class="row row--time" aria-hidden="true">
-          <p class="row__unit">時</p>
-          <p class="row__unit">分</p>
+
+        <div class="field">
+          <label class="lbl" for="questions">気になるご質問（最大2つ）<span class="tag-opt">任意</span></label>
+          <textarea id="questions" name="questions" rows="3" placeholder="例）1. 2027年に転職するなら良い時期は？　2. お金が入りやすい月はいつ？"></textarea>
+          <p class="hint">鑑定書の「ご質問への答え」ページで、結論・理由・時期の順にお答えします。2つまでお書きください。</p>
         </div>
 
-        <label class="check" style="margin-top:16px;" id="timeUnknownRow">
-          <input type="checkbox" id="timeUnknown" name="timeUnknown" />
-          <span class="check__text"><b>出生時刻が分からない</b><br />時刻が分からない場合は、時柱（生まれた時間の柱）を除いて作成します。</span>
-        </label>
-        <p class="field__error" role="alert"></p>
-      </div>
-
-      <div class="note">
-        母子手帳や出生届の控え、ご家族の記憶などでお確かめいただけると、より詳しくお伝えできます。30分単位の記憶でも構いません。
-      </div>
-    </section>
-
-    <!-- STEP 6 : 出生地 -->
-    <section class="step" data-step="6" aria-labelledby="step6-title">
-      <p class="step__index">STEP 6</p>
-      <h2 class="serif" id="step6-title" tabindex="-1">出生地</h2>
-      <p class="step__lede">お生まれになった場所をお選びください。都道府県だけで大丈夫です。</p>
-
-      <div class="field" data-field="prefecture">
-        <label class="field__label" for="prefecture">都道府県<span class="req">必須</span></label>
-        <select id="prefecture" name="prefecture"></select>
-        <p class="field__error" role="alert"></p>
-      </div>
-
-      <div class="field" data-field="city">
-        <label class="field__label" for="city">市区町村<span class="opt">任意</span></label>
-        <input id="city" name="city" type="text" autocomplete="address-level2" enterkeyhint="done" placeholder="例）渋谷区" />
-        <p class="field__hint">分かる範囲でご入力ください。</p>
-      </div>
-
-      <div class="note">
-        市区町村が未入力の場合は、<b>都道府県庁所在地の経度</b>で時刻補正を行います。補正の前提は鑑定書内に明記いたします。
-      </div>
-    </section>
-
-    <!-- STEP 7 : 同意 -->
-    <section class="step" data-step="7" aria-labelledby="step7-title">
-      <p class="step__index">STEP 7</p>
-      <h2 class="serif" id="step7-title" tabindex="-1">ご同意</h2>
-      <p class="step__lede">鑑定書をお作りする前に、以下の3点をご確認ください。</p>
-
-      <div class="field" data-field="consent">
-        <div class="checks">
-          <label class="check" data-consent="privacy">
-            <input type="checkbox" id="consentPrivacy" name="consentPrivacy" />
-            <span class="check__text">個人情報は鑑定書の作成とお届けにのみ使用し、お届け後30日以内に削除いたします</span>
-          </label>
-          <label class="check" data-consent="interpretation">
-            <input type="checkbox" id="consentInterpretation" name="consentInterpretation" />
-            <span class="check__text">本鑑定書は伝統的な命理学の視点による読み方であり、結果を保証するものではありません</span>
-          </label>
-          <label class="check" data-consent="refund">
-            <input type="checkbox" id="consentRefund" name="consentRefund" />
-            <span class="check__text" id="consentRefundText">作成開始後の返金は原則としてお受けできません</span>
-          </label>
+        <div class="field">
+          <label class="lbl" for="partner_info">相性を見たいお相手の情報<span class="tag-opt">任意</span></label>
+          <textarea id="partner_info" name="partner_info" rows="2" placeholder="お相手の生年月日・出生時刻・西暦/旧暦（分かる範囲で）"></textarea>
+          <p class="hint">相性・縁のページで、お相手との重なりを読みます。分かる範囲で構いません。</p>
         </div>
-        <p class="field__hint" id="refundChannelNote">返金・キャンセルの条件は、ご購入の販売チャネル（BOOTH / Dodo Payments など）ごとに定められており、各販売ページの返金ポリシーに従います。</p>
-        <p class="field__error" role="alert"></p>
       </div>
-    </section>
 
-    <!-- honeypot -->
-    <div class="hp" aria-hidden="true">
-      <label for="website">Webサイト</label>
-      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-    </div>
+      <!-- 04 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">04</span><h3 class="card-title">確認とご同意</h3></div>
 
-    <!-- ナビゲーション -->
-    <div class="actions actions--sticky" id="stepActions">
-      <button type="button" class="btn btn--primary btn--wide" id="nextBtn">次へ進む<span class="btn__arrow" aria-hidden="true">›</span></button>
-      <button type="button" class="btn btn--ghost btn--wide" id="backBtn" hidden>戻る</button>
-    </div>
-  </form>
+        <label class="chk"><input type="checkbox" id="consent_privacy" name="consent_privacy" required><span><b>個人情報の取り扱い</b> — ご入力いただいた情報は鑑定書の作成とお届けにのみ使用し、お届け後30日以内に削除します。</span></label>
+        <label class="chk"><input type="checkbox" id="consent_scope" name="consent_scope" required><span><b>読み方の範囲</b> — 本鑑定書は星座・四柱推命・16タイプの視点による読み物であり、結果を保証するものではありません。（文章作成にAIの支援を用い、確認のうえお届けします。）</span></label>
+        <label class="chk"><input type="checkbox" id="consent_refund" name="consent_refund" required><span><b>返金・キャンセル</b> — <span id="consentRefundText">作成開始後の返金は原則としてお受けできません（作成開始前は全額返金、ファイル不備は再送）。</span></span></label>
+        <p class="hint" id="refundChannelNote">返金・キャンセルの条件は、ご購入の販売チャネル（BOOTH / Dodo Payments など）ごとに定められており、各販売ページの返金ポリシーに従います。</p>
+      </div>
 
-  <!-- 確認画面 -->
-  <section id="confirmScreen" hidden aria-labelledby="confirm-title">
-    <p class="step__index">CONFIRM</p>
-    <h2 class="serif" id="confirm-title" tabindex="-1">入力内容のご確認</h2>
-    <p class="step__lede">この内容で鑑定書を作成いたします。修正する場合は、各行の「修正」からお戻りください。</p>
-
-    <dl class="summary" id="summary"></dl>
-
-    <div class="note" id="boundaryNote" hidden>
-      節入り（月の切り替わり）の前後や、時辰の境目にあたる時刻の場合は、作成前にお客様へ確認のご連絡をすることがあります。
-    </div>
-
-    <div class="actions">
-      <button type="button" class="btn btn--primary btn--wide" id="submitBtn">この内容で送信する</button>
-      <button type="button" class="btn btn--ghost btn--wide" id="editBtn">入力内容を修正する</button>
-    </div>
-
-    <p class="field__error" id="submitError" role="alert" style="display:none;margin-top:14px;text-align:center;"></p>
+      <button type="submit" id="submitBtn" class="submit">この内容で送信する</button>
+      <p class="error" id="submitError" role="alert"></p>
+      <p class="inquiry">お問い合わせ：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+    </form>
   </section>
 
-  <!-- 送信完了 -->
-  <section id="doneScreen" hidden aria-labelledby="done-title">
-    <div class="done">
-      <div class="done__mark serif" aria-hidden="true">了</div>
-      <h2 class="serif" id="done-title" tabindex="-1">ご入力ありがとうございました</h2>
-      <p>ご注文内容の確認がとれしだい、24時間以内に鑑定書PDFをメールでお送りいたします。</p>
-      <p>メールが届かない場合は、迷惑メールフォルダをご確認のうえ、<span id="inquiryText">お問い合わせ先</span>までご連絡ください。</p>
+  <footer class="foot">
+    <strong>四柱ノート（SAJUNOTE）</strong><br>
+    星座 × 四柱推命 × 16タイプ、あなたを読みほどく三つの視点
+  </footer>
 
-      <div class="done__box">
-        <b>ご案内</b><br />
-        ・鑑定書の作成開始後に、入力内容の変更をご希望の場合は、できるだけ早めにご連絡ください。<br />
-        ・入力いただいた情報は、鑑定書の作成とお届けにのみ使用し、お届け後30日以内に削除いたします。
-      </div>
-
-      <p class="preview-banner" id="donePreview" hidden style="text-align:left;">
-        <strong>プレビュー</strong>　送信先が未設定のため、この完了画面は表示のみで、データはどこにも送信されていません。
-      </p>
-
-      <details id="payloadBlock" hidden style="margin-top:22px;text-align:left;">
-        <summary style="cursor:pointer;font-size:.85rem;color:#6F6A5F;">送信される入力データ（JSON）を確認する</summary>
-        <pre id="payloadPre" style="white-space:pre-wrap;word-break:break-all;font-size:.76rem;line-height:1.7;background:#F0EDE2;padding:12px;border-radius:8px;color:#4C483F;"></pre>
-      </details>
-    </div>
-  </section>
-
-  <p class="footer">
-    このフォームは、鑑定書の作成に必要な情報をお伺いするためのものです。<br />
-    ご入力いただいた内容は、鑑定書の作成とお届けの目的にのみ使用します。
-  </p>
 </div>
-
 <script>
 (function () {
   "use strict";
 
-  /* =========================================================
-     設定（公開前に必ず確認してください）
-     ========================================================= */
   var CONFIG = {
-    /* 送信先URL（Web3Forms JSON POST）。空のままだとプレビュー動作（送信せず完了画面のみ）になります。 */
     endpoint: "https://api.web3forms.com/submit",
-    /* Web3Forms アクセスキー（公開キー。クライアント側に置いて問題ありません） */
     accessKey: "99d5b542-9498-4472-8f0f-9a806759db1d",
-    /* 通知メールの件名の先頭と差出人名 */
-    subjectPrefix: "【四柱推命】鑑定書ご入力",
-    fromName: "四柱推命 プレミアム鑑定書 2027",
-    /* 完了画面に表示するお問い合わせ先。空の場合は「お問い合わせ先」とだけ表示します。 */
+    subjectPrefix: "【四柱ノート】鑑定書ご入力",
+    fromName: "四柱ノート",
     inquiryEmail: "srp21@naver.com",
-    /* 注文番号の自動入力に使うURLパラメータ（例：?order=12345678） */
     orderParam: "order",
-    /* 購入チャネル判定に使うURLパラメータ（例：?channel=dodo） */
     channelParam: "channel",
-    formVersion: "2026-12-16"
+    formVersion: "2026-12-17-ja-onepage"
   };
 
-  var TOTAL_STEPS = 7;
-  var current = 1;
+  var form = document.getElementById("orderForm");
+  var btn = document.getElementById("submitBtn");
+  var errBox = document.getElementById("submitError");
+  var done = document.getElementById("doneScreen");
+  var timeInput = document.getElementById("birth_time");
+  var timeUnknown = document.getElementById("birth_time_unknown");
+  var timeReq = document.getElementById("timeReq");
+  var timeHint = document.getElementById("timeHint");
+  var placeSel = document.getElementById("place");
+  var placeOtherWrap = document.getElementById("placeOtherWrap");
+  var placeOther = document.getElementById("place_other");
   var submitting = false;
 
-  var PREFECTURES = [
-    "北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県",
-    "茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県",
-    "新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県",
-    "静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県",
-    "奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県",
-    "徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県",
-    "熊本県","大分県","宮崎県","鹿児島県","沖縄県"
-  ];
+  var TIME_HINT_DEFAULT = "出生時刻が分からない場合は「不明（三柱で作成）」にチェックを入れてください。時柱を除いた三柱で作成します。";
+  var TIME_HINT_UNKNOWN = "「不明」を選択中 — 時柱（生まれた時間の柱）を除いた三柱（年柱・月柱・日柱）で作成します。";
 
-  var MIN_YEAR = 1900;
-  var MAX_YEAR = 2020;
-
-  /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
-  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function val(id) { return ($(id) && $(id).value) || ""; }
+  function val(id) { var el = $(id); return el ? el.value : ""; }
+  function checked(id) { var el = $(id); return !!(el && el.checked); }
+  function radioEl(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+  function radioVal(name) { var el = radioEl(name); return el ? el.value : ""; }
+  function radioLabel(name) {
+    var el = radioEl(name);
+    if (!el) { return ""; }
+    var sp = el.parentNode ? el.parentNode.querySelector("span") : null;
+    return sp ? sp.textContent.replace(/\s+/g, " ").trim() : el.value;
+  }
+  function pad(n) { return ("0" + n).slice(-2); }
 
-  /* 購入チャネル（?channel=booth / ?channel=dodo など）。未指定は空文字。 */
+  /* ---------- 購入チャネル ---------- */
   function currentChannel() {
     try {
       return (new URLSearchParams(window.location.search).get(CONFIG.channelParam) || "").trim().toLowerCase();
@@ -833,344 +600,71 @@
     if (ch === "booth") return "BOOTH";
     return "未指定";
   }
-  /* 返金・キャンセル条項を購入チャネルに合わせて切り替える（既定はBOOTHの記載のまま） */
   function applyChannelCopy() {
     var ch = currentChannel();
-    var textEl = $("consentRefundText");
+    var refundText = $("consentRefundText");
     var noteEl = $("refundChannelNote");
     var orderEl = $("orderChannelHint");
+    var faqRefund = $("faqRefund");
+    var step1 = $("step1Text");
     if (ch === "dodo") {
-      if (textEl) textEl.textContent = "ご購入から7日以内のご連絡で全額返金いたします（Dodo Payments の販売ページの返金ポリシーに従います）";
+      if (refundText) refundText.textContent = "ご購入から7日以内のご連絡で全額返金いたします（Dodo Payments の販売ページの返金ポリシーに従います）。";
       if (noteEl) noteEl.textContent = "Dodo Payments でのご購入には、販売ページに記載の返金・キャンセルポリシー（ご購入から7日以内のご連絡で全額返金）が適用されます。";
-      if (orderEl) orderEl.innerHTML = "ご購入時にお知らせしたご注文番号を必ずご入力ください。<b>Dodo Payments のご注文者様メールアドレスと照合し、確認がとれてから作成を開始いたします。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。";
+      if (orderEl) orderEl.innerHTML = "ご購入時にお知らせしたご注文番号をご入力ください。<b>Dodo Payments のご注文者メールアドレスと照合し、確認がとれてから作成を開始します。</b>メールアドレスは、ご注文時にご登録のものと同じものをご入力ください。";
+      if (faqRefund) faqRefund.textContent = "Dodo Payments でのご購入は、ご購入から7日以内のご連絡で全額返金いたします。返金後は、お手元のPDFを削除し、利用・再配布を中止してください。";
+      if (step1) step1.textContent = "Dodo Payments のチェックアウトでお支払いください。決済完了後にご注文番号が発行されます。";
     } else if (ch === "booth") {
-      if (textEl) textEl.textContent = "作成開始後の返金は原則としてお受けできません";
+      if (refundText) refundText.textContent = "作成開始後の返金は原則としてお受けできません（作成開始前は全額返金、ファイル不備は再送）。";
       if (noteEl) noteEl.textContent = "BOOTH でのご購入には、BOOTH の商品ページに記載の返金ポリシー（作成開始前は全額返金、作成開始後およびお届け後の返金はお受けできません）が適用されます。";
+      if (faqRefund) faqRefund.textContent = "作成を開始する前であれば全額返金いたします。作成開始後は返金をお受けできませんが、ファイルに不備がある場合は作り直してお送りします。";
+      if (step1) step1.textContent = "BOOTH の商品ページでお支払いください。ご注文後に発行されるご注文番号をお控えください。";
+    }
+  }
+
+  /* ---------- 時刻・出生地の連動 ---------- */
+  function syncTime() {
+    if (timeUnknown.checked) {
+      timeInput.value = "";
+      timeInput.disabled = true;
+      timeInput.required = false;
+      timeReq.hidden = true;
+      timeHint.textContent = TIME_HINT_UNKNOWN;
     } else {
-      if (noteEl) noteEl.textContent = "返金・キャンセルの条件は、ご購入の販売チャネル（BOOTH / Dodo Payments など）ごとに定められており、各販売ページの返金ポリシーに従います。";
+      timeInput.disabled = false;
+      timeInput.required = true;
+      timeReq.hidden = false;
+      timeHint.textContent = TIME_HINT_DEFAULT;
     }
   }
-
-  function options(select, list, placeholder) {
-    var html = "";
-    if (placeholder) html += '<option value="">' + placeholder + "</option>";
-    list.forEach(function (item) {
-      var v = (typeof item === "object") ? item.value : item;
-      var t = (typeof item === "object") ? item.label : item;
-      html += '<option value="' + v + '">' + t + "</option>";
-    });
-    select.innerHTML = html;
+  function syncPlace() {
+    var other = placeSel.value === "other";
+    placeOtherWrap.hidden = !other;
+    placeOther.required = other;
+    if (!other) { placeOther.value = ""; }
   }
 
-  function range(from, to) {
-    var a = [];
-    for (var i = from; i <= to; i++) a.push(i);
-    return a;
-  }
+  timeUnknown.addEventListener("change", syncTime);
+  placeSel.addEventListener("change", syncPlace);
+  syncTime();
+  syncPlace();
 
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-  function daysInMonth(year, month) {
-    if (!year || !month) return 31;
-    return new Date(year, month, 0).getDate();
-  }
-
-  /* ---------- error handling ---------- */
-  function fieldWrap(name) {
-    return document.querySelector('.field[data-field="' + name + '"]');
-  }
-
-  function showErrors(name, messages) {
-    var wrap = fieldWrap(name);
-    if (!wrap) return;
-    var box = wrap.querySelector(".field__error");
-    if (box) box.innerHTML = messages.map(function (m) { return "・" + m; }).join("<br />");
-    wrap.classList.add("has-error");
-    var input = wrap.querySelector("input, select");
-    if (input) input.setAttribute("aria-invalid", "true");
-  }
-
-  function clearErrors(name) {
-    var wrap = fieldWrap(name);
-    if (!wrap) return;
-    var box = wrap.querySelector(".field__error");
-    if (box) box.innerHTML = "";
-    wrap.classList.remove("has-error");
-    $$("input, select", wrap).forEach(function (el) { el.removeAttribute("aria-invalid"); });
-  }
-
-  function clearConsentMarks() {
-    $$(".check").forEach(function (el) { el.classList.remove("has-error"); });
-  }
-
-  /* ---------- build selects ---------- */
-  var yearList = range(MIN_YEAR, MAX_YEAR).reverse().map(function (y) {
-    return { value: String(y), label: y + "年" };
-  });
-
-  function buildStaticSelects() {
-    options($("solarYear"), yearList, "年");
-    options($("solarMonth"), range(1, 12).map(function (m) { return { value: String(m), label: m + "月" }; }), "月");
-    options($("solarDay"), [], "日");
-
-    options($("lunarYear"), yearList, "年");
-    options($("lunarMonth"), range(1, 12).map(function (m) { return { value: String(m), label: m + "月" }; }), "月");
-    options($("lunarDay"), range(1, 30).map(function (d) { return { value: String(d), label: d + "日" }; }), "日");
-
-    options($("timeHour"), range(0, 23).map(function (h) { return { value: pad(h), label: pad(h) + "時" }; }), "--");
-    options($("timeMinute"), range(0, 59).map(function (m) { return { value: pad(m), label: pad(m) + "分" }; }), "--");
-
-    options($("prefecture"), PREFECTURES.map(function (p) { return { value: p, label: p }; }), "選択してください");
-  }
-
-  function refreshSolarDays() {
-    var y = parseInt(val("solarYear"), 10);
-    var m = parseInt(val("solarMonth"), 10);
-    var daySelect = $("solarDay");
-    var keep = daySelect.value;
-    var max = m ? daysInMonth(y || 2000, m) : 31;
-    var list = range(1, max).map(function (d) { return { value: String(d), label: d + "日" }; });
-    options(daySelect, list, "日");
-    if (keep && parseInt(keep, 10) <= max) daySelect.value = keep;
-  }
-
-  /* ---------- mode switching ---------- */
-  function isLunarMode() { return $("lunarToggle").checked; }
-
-  function applyMode() {
-    var lunar = isLunarMode();
-    $("solarYear").disabled = lunar;
-    $("solarMonth").disabled = lunar;
-    $("solarDay").disabled = lunar;
-    $("lunarYear").disabled = !lunar;
-    $("lunarMonth").disabled = !lunar;
-    $("lunarDay").disabled = !lunar;
-    $("lunarLeap").disabled = !lunar;
-    clearErrors("solar");
-    clearErrors("lunar");
-  }
-
-  function applyTimeUnknown() {
-    var unknown = $("timeUnknown").checked;
-    $("timeHour").disabled = unknown;
-    $("timeMinute").disabled = unknown;
-    if (unknown) {
-      $("timeHour").value = "";
-      $("timeMinute").value = "";
+  function placeLabel() {
+    if (placeSel.value === "other") {
+      return placeOther.value.trim() || "その他";
     }
-    clearErrors("time");
+    return (placeSel.selectedIndex >= 0) ? placeSel.options[placeSel.selectedIndex].text : "";
   }
 
-  /* ---------- validation ---------- */
-  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function genderText(v) { return v === "female" ? "女性" : v === "male" ? "男性" : "（未選択）"; }
 
-  function validateStep(step) {
-    var ok = true;
-
-    if (step === 1) {
-      clearErrors("name");
-      if (!val("name").trim()) { showErrors("name", ["お名前をご入力ください。"]); ok = false; }
-    }
-
-    if (step === 2) {
-      clearErrors("email");
-      clearErrors("emailConfirm");
-      clearErrors("order");
-      var mail = val("email").trim();
-      if (!mail) { showErrors("email", ["メールアドレスをご入力ください。"]); ok = false; }
-      else if (!EMAIL_RE.test(mail)) { showErrors("email", ["メールアドレスの形式をご確認ください。"]); ok = false; }
-
-      var confirm = val("emailConfirm").trim();
-      if (!confirm) { showErrors("emailConfirm", ["確認のため、もう一度ご入力ください。"]); ok = false; }
-      else if (mail && confirm !== mail) { showErrors("emailConfirm", ["メールアドレスが一致しません。"]); ok = false; }
-
-      if (!val("order").trim()) { showErrors("order", ["ご注文番号をご入力ください。"]); ok = false; }
-    }
-
-    if (step === 3) {
-      clearErrors("gender");
-      var g = document.querySelector('input[name="gender"]:checked');
-      if (!g) { showErrors("gender", ["いずれかをお選びください。"]); ok = false; }
-    }
-
-    if (step === 4) {
-      clearErrors("solar");
-      clearErrors("lunar");
-      if (isLunarMode()) {
-        if (!val("lunarYear") || !val("lunarMonth") || !val("lunarDay")) {
-          showErrors("lunar", ["旧暦の生年月日をすべてお選びください。"]); ok = false;
-        }
-      } else {
-        if (!val("solarYear") || !val("solarMonth") || !val("solarDay")) {
-          showErrors("solar", ["生年月日をすべてお選びください。"]); ok = false;
-        }
-      }
-    }
-
-    if (step === 5) {
-      clearErrors("time");
-      if (!$("timeUnknown").checked) {
-        if (!val("timeHour")) { showErrors("time", ["「時」をお選びください。分からない場合は「出生時刻が分からない」にチェックを入れてください。"]); ok = false; }
-        else if (!val("timeMinute")) { showErrors("time", ["「分」をお選びください。"]); ok = false; }
-      }
-    }
-
-    if (step === 6) {
-      clearErrors("prefecture");
-      if (!val("prefecture")) { showErrors("prefecture", ["都道府県をお選びください。"]); ok = false; }
-    }
-
-    if (step === 7) {
-      clearErrors("consent");
-      clearConsentMarks();
-      var missing = [];
-      var boxes = [
-        { id: "consentPrivacy", label: "個人情報の取り扱い" },
-        { id: "consentInterpretation", label: "鑑定の範囲（結果を保証しないこと）" },
-        { id: "consentRefund", label: currentChannel() === "dodo" ? "返金・キャンセルについて（Dodo Payments）" : "作成開始後の返金について" }
-      ];
-      boxes.forEach(function (b) {
-        if (!$(b.id).checked) {
-          missing.push(b.label);
-          var row = $(b.id).closest(".check");
-          if (row) row.classList.add("has-error");
-        }
-      });
-      if (missing.length) {
-        showErrors("consent", ["以下の項目にご同意ください：" + missing.join("、")]);
-        ok = false;
-      }
-    }
-
-    return ok;
-  }
-
-  /* ---------- navigation ---------- */
-  function setProgress(step) {
-    $("progressNow").textContent = String(step);
-    $("progressFill").style.width = Math.round((step / TOTAL_STEPS) * 100) + "%";
-    $("progressBar").setAttribute("aria-valuenow", String(step));
-  }
-
-  function scrollTop() {
-    var y = window.pageYOffset || document.documentElement.scrollTop;
-    if (y > 0) window.scrollTo(0, 0);
-  }
-
-  function goTo(step) {
-    current = Math.min(Math.max(step, 1), TOTAL_STEPS);
-    document.body.classList.remove("state-confirm", "state-done");
-    document.body.classList.toggle("is-first", current === 1);
-    $$(".step").forEach(function (s) {
-      s.classList.toggle("is-active", Number(s.dataset.step) === current);
-    });
-    $("confirmScreen").hidden = true;
-    $("doneScreen").hidden = true;
-    $("form").hidden = false;
-    $("progress").hidden = false;
-    setProgress(current);
-    $("backBtn").hidden = current === 1;
-    $("nextBtn").textContent = "";
-    $("nextBtn").insertAdjacentHTML("beforeend", current === TOTAL_STEPS
-      ? '入力内容を確認する<span class="btn__arrow" aria-hidden="true">›</span>'
-      : '次へ進む<span class="btn__arrow" aria-hidden="true">›</span>');
-    scrollTop();
-    var heading = document.querySelector('.step[data-step="' + current + '"] h2');
-    if (heading) heading.focus({ preventScroll: true });
-  }
-
-  function next() {
-    if (!validateStep(current)) {
-      var firstError = document.querySelector(".step.is-active .has-error");
-      if (firstError) firstError.scrollIntoView({ block: "center", behavior: "smooth" });
-      return;
-    }
-    if (current < TOTAL_STEPS) {
-      goTo(current + 1);
-    } else {
-      showConfirm();
-    }
-  }
-
-  /* ---------- summary ---------- */
-  function genderLabel(v) { return v === "female" ? "女性" : v === "male" ? "男性" : "—"; }
-
-  function birthDateText() {
-    if (isLunarMode()) {
-      var t = val("lunarYear") + "年" + val("lunarMonth") + "月" + val("lunarDay") + "日（旧暦）";
-      if ($("lunarLeap").checked) t += "・閏月";
-      return t;
-    }
-    return val("solarYear") + "年" + val("solarMonth") + "月" + val("solarDay") + "日（西暦）";
-  }
-
-  function timeText() {
-    if ($("timeUnknown").checked) return "不明";
-    return val("timeHour") + "時" + val("timeMinute") + "分";
-  }
-
-  function placeText() {
-    var pref = val("prefecture");
-    var city = val("city").trim();
-    return city ? pref + " " + city : pref;
-  }
-
-  function buildSummary() {
-    var rows = [
-      { key: "name", label: "お名前", value: val("name").trim(), step: 1 },
-      { key: "email", label: "メールアドレス", value: val("email").trim(), step: 2 },
-      { key: "gender", label: "性別", value: genderLabel((document.querySelector('input[name="gender"]:checked') || {}).value), step: 3 },
-      { key: "birth", label: "生年月日", value: birthDateText(), step: 4 },
-      { key: "time", label: "出生時刻", value: timeText(), step: 5 },
-      { key: "place", label: "出生地", value: placeText(), step: 6 }
-    ];
-
-    if ($("timeUnknown").checked) {
-      rows[4].sub = "時柱を除いて作成します";
-    }
-    if (!val("city").trim()) {
-      rows[5].sub = "市区町村未入力：都道府県庁所在地の経度で補正";
-    }
-    rows.splice(2, 0, { key: "order", label: "ご注文番号", value: val("order").trim(), step: 2 });
-
-    var html = rows.map(function (r) {
-      return '<div class="summary__row">' +
-        "<dt>" + r.label + "</dt>" +
-        "<dd>" + escapeHtml(r.value) + (r.sub ? "<small>" + escapeHtml(r.sub) + "</small>" : "") + "</dd>" +
-        '<button type="button" class="summary__edit" data-goto="' + r.step + '">修正</button>' +
-        "</div>";
-    }).join("");
-
-    html += '<div class="summary__row">' +
-      "<dt>ご同意</dt>" +
-      "<dd>3件すべて同意済み</dd>" +
-      '<button type="button" class="summary__edit" data-goto="7">修正</button>' +
-      "</div>";
-
-    $("summary").innerHTML = html;
-    $$("[data-goto]", $("summary")).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var target = Number(btn.dataset.goto);
-        goTo(target);
-      });
-    });
-  }
-
-  function escapeHtml(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  /* 時辰（2時間ごとの区切り）の境界から±20分以内かどうか */
+  /* 時辰（2時間ごと）の境界から±20分以内か */
   function nearShichenBoundary() {
-    if ($("timeUnknown").checked) return false;
-    var h = parseInt(val("timeHour"), 10);
-    var m = parseInt(val("timeMinute"), 10);
-    if (isNaN(h) || isNaN(m)) return false;
-    var minutes = h * 60 + m;
+    if (timeUnknown.checked) return false;
+    var t = val("birth_time");
+    if (!t) return false;
+    var parts = t.split(":");
+    var minutes = parseInt(parts[0], 10) * 60 + parseInt(parts[1] || "0", 10);
+    if (isNaN(minutes)) return false;
     var nearest = Infinity;
     for (var hh = 1; hh <= 23; hh += 2) {
       nearest = Math.min(nearest, Math.abs(minutes - hh * 60));
@@ -1178,158 +672,136 @@
     return nearest <= 20;
   }
 
-  function showConfirm() {
-    buildSummary();
-    $("boundaryNote").hidden = !nearShichenBoundary();
-    document.body.classList.remove("state-done");
-    document.body.classList.add("state-confirm");
-    $("form").hidden = true;
-    $("progress").hidden = true;
-    $("confirmScreen").hidden = false;
-    scrollTop();
-    $("confirm-title").focus({ preventScroll: true });
-  }
-
   /* ---------- payload ---------- */
   function buildPayload() {
-    var gender = (document.querySelector('input[name="gender"]:checked') || {}).value || "";
-    var lunar = isLunarMode();
-    var payload = {
+    var calendar = radioVal("calendar") || "solar";
+    var dateStr = val("birth_date");
+    var parts = dateStr ? dateStr.split("-") : ["", "", ""];
+    var time = timeUnknown.checked ? "" : val("birth_time");
+    var timeObj = null;
+    if (time) {
+      var tp = time.split(":");
+      timeObj = { hour: Number(tp[0]), minute: Number(tp[1] || 0), unknown: false };
+    }
+    var submitted = new Date().toISOString();
+    var mbti = val("mbti");
+    var placeOtherText = placeSel.value === "other" ? placeOther.value.trim() : "";
+    var calendarPayload = calendar === "lunar_leap" ? "lunar_leap" : calendar;
+    var summary = {
       form_version: CONFIG.formVersion,
-      submitted_at: new Date().toISOString(),
+      submitted_at: submitted,
+      product: "premium_26p",
+      order_number: val("order_number").trim(),
       name: val("name").trim(),
       email: val("email").trim(),
-      email_confirm: val("emailConfirm").trim(),
-      gender: gender,
-      calendar: lunar ? "lunar" : "solar",
-      birth_date: lunar
-        ? { year: Number(val("lunarYear")), month: Number(val("lunarMonth")), day: Number(val("lunarDay")), calendar: "lunar_kr", leap_month: $("lunarLeap").checked }
-        : { year: Number(val("solarYear")), month: Number(val("solarMonth")), day: Number(val("solarDay")), calendar: "gregorian" },
-      birth_time: $("timeUnknown").checked
-        ? null
-        : { hour: Number(val("timeHour")), minute: Number(val("timeMinute")), unknown: false },
-      birth_time_unknown: $("timeUnknown").checked,
-      birthplace: {
-        prefecture: val("prefecture"),
-        city: val("city").trim(),
-        longitude_source: val("city").trim() ? "city" : "prefecture_capital"
+      gender: radioVal("gender"),
+      calendar: calendarPayload,
+      birth_date: {
+        year: parts[0] ? Number(parts[0]) : null,
+        month: parts[1] ? Number(parts[1]) : null,
+        day: parts[2] ? Number(parts[2]) : null,
+        calendar: calendar === "solar" ? "gregorian" : (calendar === "unknown" ? "unknown" : "lunar_kr"),
+        leap_month: calendar === "lunar_leap"
       },
-      order_number: val("order").trim(),
+      birth_time: timeObj,
+      birth_time_unknown: !!timeUnknown.checked || !time,
+      birthplace: {
+        place_id: placeSel.value,
+        place_label: placeLabel(),
+        place_other: placeOtherText,
+        longitude_source: placeSel.value === "other" ? "custom" : "city"
+      },
+      mbti: mbti || null,
+      mbti_source: mbti ? "user_input" : "estimated_from_chart",
+      questions: val("questions").trim(),
+      partner_info: val("partner_info").trim(),
       purchase_channel: currentChannel() || "unspecified",
       consents: {
-        privacy_deletion_30days: $("consentPrivacy").checked,
-        interpretation_scope: $("consentInterpretation").checked,
-        no_refund_after_start: $("consentRefund").checked,
-        refund_policy_agreed: $("consentRefund").checked
+        privacy_deletion_30days: checked("consent_privacy"),
+        interpretation_scope: checked("consent_scope"),
+        refund_policy_agreed: checked("consent_refund"),
+        no_refund_after_start: checked("consent_refund")
       },
       flags: {
         shichen_boundary_20min: nearShichenBoundary(),
-        needs_review: nearShichenBoundary()
+        calendar_unknown: calendar === "unknown",
+        needs_review: nearShichenBoundary() || calendar === "unknown"
       },
-      meta: {
-        locale: navigator.language || "",
-        user_agent: navigator.userAgent || "",
-        referrer: document.referrer || ""
-      }
+      meta: { locale: navigator.language || "", referrer: document.referrer || "" }
     };
-    return payload;
-  }
 
-  /* ---------- Web3Forms payload ---------- */
-  function formatSubmittedAt(iso) {
-    try {
-      var d = new Date(iso);
-      return d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) + "（日本時間）";
-    } catch (e) {
-      return iso;
+    function jaTime(iso) {
+      try {
+        var d = new Date(iso);
+        return d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) + "（日本時間）";
+      } catch (e) { return iso; }
     }
-  }
 
-  function buildWeb3Payload(payload) {
-    var b = payload.birth_date || {};
-    var t = payload.birth_time;
-    var p = payload.birthplace || {};
-    var consents = payload.consents || {};
-    var gender = payload.gender === "female" ? "女性" : payload.gender === "male" ? "男性" : "（未選択）";
-    var birthDate = payload.calendar === "lunar"
-      ? b.year + "年" + b.month + "月" + b.day + "日（旧暦・韓国旧暦基準）" + (b.leap_month ? "・閏月" : "")
-      : b.year + "年" + b.month + "月" + b.day + "日（西暦）";
-    var birthTime = payload.birth_time_unknown || !t
-      ? "不明（時柱を除いて作成）"
-      : pad(t.hour) + "時" + pad(t.minute) + "分";
-    var place = p.prefecture + (p.city ? " " + p.city : "（市区町村未入力：都道府県庁所在地の経度で補正）");
-    var consentText = [
-      "個人情報の取り扱い（30日以内削除）: " + (consents.privacy_deletion_30days ? "同意" : "未同意"),
-      "鑑定の範囲（結果を保証しない）: " + (consents.interpretation_scope ? "同意" : "未同意"),
-      (currentChannel() === "dodo" ? "返金・キャンセルについて（Dodo Payments）: " : "作成開始後の返金について: ") + (consents.refund_policy_agreed ? "同意" : "未同意")
-    ].join(" / ");
+    var calendarText = radioLabel("calendar");
+    var birthDateText = dateStr
+      ? (parts[0] + "年" + parts[1] + "月" + parts[2] + "日" + (calendar === "solar" ? "（西暦）" : calendar === "unknown" ? "（暦不明）" : calendar === "lunar_leap" ? "（旧暦・閏月）" : "（旧暦）"))
+      : "";
+    var birthTimeText = summary.birth_time_unknown ? "不明（三柱で作成）" : (time ? time.split(":")[0] + "時" + time.split(":")[1] + "分" : "—");
+    var placeText = placeSel.value === "other" ? placeOtherText : placeLabel();
 
-    return {
+    var web3 = {
       access_key: CONFIG.accessKey,
-      subject: CONFIG.subjectPrefix + " — " + payload.name + " 様",
+      subject: CONFIG.subjectPrefix + " — " + summary.name + " 様",
       from_name: CONFIG.fromName,
-      email: payload.email,
+      email: summary.email,
       botcheck: false,
-      "お名前": payload.name,
-      "メールアドレス": payload.email,
-      "ご注文番号": payload.order_number,
+      "お名前": summary.name,
+      "メールアドレス": summary.email,
+      "ご注文番号": summary.order_number,
       "購入チャネル": channelLabel(),
-      "性別": gender,
-      "生年月日": birthDate,
-      "出生時刻": birthTime,
-      "出生地": place,
-      "ご同意": consentText,
-      "要確認（時辰の境界から±20分）": payload.flags && payload.flags.shichen_boundary_20min ? "はい" : "いいえ",
-      "送信日時": formatSubmittedAt(payload.submitted_at),
-      "フォームバージョン": payload.form_version,
-      "入力データ(JSON)": JSON.stringify(payload)
+      "性別": genderText(summary.gender),
+      "暦": calendarText,
+      "生年月日": birthDateText,
+      "出生時刻": birthTimeText,
+      "出生地": placeText,
+      "16タイプ（MBTI）": mbti || "未入力（命式から推定）",
+      "気になるご質問": summary.questions || "—",
+      "相性を見たいお相手": summary.partner_info || "—",
+      "ご同意": "個人情報（30日以内削除）: " + (summary.consents.privacy_deletion_30days ? "同意" : "未同意")
+        + " / 読み方の範囲・AI活用: " + (summary.consents.interpretation_scope ? "同意" : "未同意")
+        + " / 返金・キャンセル: " + (summary.consents.refund_policy_agreed ? "同意" : "未同意"),
+      "要確認（時辰の境界±20分 / 暦不明）": summary.flags.needs_review ? "はい" : "いいえ",
+      "送信日時": jaTime(submitted),
+      "フォームバージョン": summary.form_version,
+      "入力データ(JSON)": JSON.stringify(summary)
     };
+    return { summary: summary, web3: web3 };
   }
 
-  /* ---------- submit ---------- */
-  function finish(payload, wasPreview) {
-    document.body.classList.remove("state-confirm");
-    document.body.classList.add("state-done");
-    $("confirmScreen").hidden = true;
-    $("doneScreen").hidden = false;
-    $("donePreview").hidden = !wasPreview;
-    if (wasPreview) {
-      $("payloadBlock").hidden = false;
-      $("payloadPre").textContent = JSON.stringify(payload, null, 2);
-    } else {
-      $("payloadBlock").hidden = true;
-    }
-    var contact = $("inquiryText");
-    if (CONFIG.inquiryEmail) {
-      contact.innerHTML = '<a href="mailto:' + CONFIG.inquiryEmail + '">' + CONFIG.inquiryEmail + "</a>";
-    } else {
-      contact.textContent = "お問い合わせ先";
-    }
-    scrollTop();
-    $("done-title").focus({ preventScroll: true });
-    try {
-      window.__lastFormPayload = payload; /* 連携確認用（画面には出しません） */
-    } catch (e) { /* noop */ }
+  function finish() {
+    form.style.display = "none";
+    done.style.display = "block";
+    try { done.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { window.scrollTo(0, 0); }
+    try { var h = done.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } catch (e) {}
   }
 
-  function submit() {
-    if (submitting) return;
-    var payload = buildPayload();
+  function fail(message) {
+    errBox.textContent = message || "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
+    errBox.style.display = "block";
+    btn.disabled = false;
+    btn.textContent = "この内容で送信する";
+  }
 
-    if (payload.meta && $("website").value) {
-      /* 迷惑送信とみなして静かに終了 */
-      finish(payload, false);
+  form.addEventListener("submit", function (e) {
+    if (!form.checkValidity()) {
+      errBox.textContent = "必須の項目が入力されていません。赤く表示された欄をご確認ください。";
+      errBox.style.display = "block";
+      if (typeof form.reportValidity === "function") { form.reportValidity(); }
+      e.preventDefault();
       return;
     }
+    e.preventDefault();
+    if (submitting) { return; }
 
-    if (!CONFIG.endpoint) {
-      finish(payload, true);
-      return;
-    }
+    var built = buildPayload();
+    if ($("website") && $("website").value) { finish(); return; } /* スパムボット */
 
     submitting = true;
-    var btn = $("submitBtn");
-    var errBox = $("submitError");
     btn.disabled = true;
     btn.textContent = "送信中…";
     errBox.style.display = "none";
@@ -1337,7 +809,7 @@
     fetch(CONFIG.endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(buildWeb3Payload(payload))
+      body: JSON.stringify(built.web3)
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok || !data || data.success !== true) {
@@ -1346,115 +818,31 @@
         }
       });
     }).then(function () {
-      finish(payload, false);
+      try { window.__lastFormPayload = built.summary; } catch (err) {}
+      finish();
     }).catch(function (err) {
-      if (window.console && console.error) console.error("submit failed:", err);
-      errBox.innerHTML = "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
-      errBox.style.display = "block";
-      btn.disabled = false;
-      btn.textContent = "この内容で送信する";
+      if (window.console && console.error) { console.error("submit failed:", err); }
+      fail();
     }).then(function () {
       submitting = false;
     });
-  }
+  });
 
-  /* ---------- events ---------- */
-  function bind() {
-    $("nextBtn").addEventListener("click", next);
-    $("backBtn").addEventListener("click", function () { goTo(current - 1); });
-    $("editBtn").addEventListener("click", function () { goTo(TOTAL_STEPS); });
-    $("submitBtn").addEventListener("click", submit);
-
-    $("solarYear").addEventListener("change", refreshSolarDays);
-    $("solarMonth").addEventListener("change", refreshSolarDays);
-    $("lunarToggle").addEventListener("change", function () {
-      applyMode();
-      if (this.checked && !val("lunarYear")) { /* 何もしない（未選択のまま） */ }
+  /* 入力し直したらエラー表示を消す */
+  Array.prototype.slice.call(form.querySelectorAll("input, select, textarea")).forEach(function (el) {
+    el.addEventListener("input", function () {
+      if (errBox.style.display === "block") { errBox.style.display = "none"; }
     });
-    $("timeUnknown").addEventListener("change", applyTimeUnknown);
+  });
 
-    /* 選択カードの見た目 */
-    $$(".choice input").forEach(function (input) {
-      input.addEventListener("change", function () {
-        $$(".choice").forEach(function (c) {
-          var box = c.querySelector("input");
-          c.classList.toggle("is-checked", !!(box && box.checked));
-        });
-        clearErrors("gender");
-      });
-    });
+  /* 注文番号の自動入力（?order=...） */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var order = params.get(CONFIG.orderParam);
+    if (order) { $("order_number").value = order; }
+  } catch (e) {}
 
-    $$(".check input").forEach(function (input) {
-      input.addEventListener("change", function () {
-        var row = input.closest(".check");
-        if (row) row.classList.toggle("is-checked", input.checked);
-        if (row) row.classList.remove("has-error");
-        var wrap = input.closest(".field");
-        if (wrap && wrap.dataset.field === "consent" && !wrap.querySelector(".check.has-error")) {
-          wrap.classList.remove("has-error");
-          var box = wrap.querySelector(".field__error");
-          if (box) box.innerHTML = "";
-        }
-      });
-    });
-
-    /* Enterキーで次へ（テキスト入力中） */
-    $$('.step input[type="text"], .step input[type="email"]').forEach(function (input) {
-      input.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          next();
-        }
-      });
-    });
-
-    /* 入力し直したらエラーを消す */
-    $$("#form input, #form select").forEach(function (el) {
-      el.addEventListener("input", function () {
-        var wrap = el.closest(".field");
-        if (wrap) {
-          wrap.classList.remove("has-error");
-          var box = wrap.querySelector(".field__error");
-          if (box) box.innerHTML = "";
-        }
-        el.removeAttribute("aria-invalid");
-      });
-      el.addEventListener("change", function () {
-        var wrap = el.closest(".field");
-        if (wrap && wrap.dataset.field !== "consent") wrap.classList.remove("has-error");
-      });
-    });
-
-    /* 注文番号の自動入力（?order=...） */
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var order = params.get(CONFIG.orderParam);
-      if (order) $("order").value = order;
-    } catch (e) { /* noop */ }
-
-    /* 購入チャネル別の返金・キャンセル条項（?channel=dodo など） */
-    applyChannelCopy();
-  }
-
-  function init() {
-    buildStaticSelects();
-    refreshSolarDays();
-    applyMode();
-    applyTimeUnknown();
-    bind();
-    document.body.classList.add("is-first");
-
-    if (!CONFIG.endpoint) $("previewBanner").hidden = false;
-
-    setProgress(1);
-    $("backBtn").hidden = true;
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  applyChannelCopy();
 })();
 </script>
 </body>
