@@ -213,7 +213,7 @@ select:invalid{color:#A9A290}
 
       <div class="hero-three">
         <div><b>星座</b><span>外側の顔 ― 人から見える第一印象</span></div>
-        <div><b>四柱推命</b><span>生まれ持ったエネルギー ― 命式と運気の巡り</span></div>
+        <div><b>四柱推命</b><span>生まれ持ったエネルギー ― 命式と運気</span></div>
         <div><b>16タイプ</b><span>ふだんの行動 ― 実際の思考と行動のクセ</span></div>
         <em>三つを重ねると、「なぜそう動くのか」まで見えてきます。</em>
       </div>
@@ -786,6 +786,12 @@ select:invalid{color:#A9A290}
     btn.disabled = false;
     btn.textContent = "この内容で送信する";
   }
+
+  /* ネイティブ検証で止まったときも、日本語の案内を出す */
+  form.addEventListener("invalid", function () {
+    errBox.textContent = "必須の項目が入力されていません。赤く表示された欄をご確認ください。";
+    errBox.style.display = "block";
+  }, true);
 
   form.addEventListener("submit", function (e) {
     if (!form.checkValidity()) {
