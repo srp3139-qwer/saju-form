@@ -86,8 +86,8 @@
     line-height:1.45;color:var(--green);letter-spacing:.02em;text-wrap:balance;
   }
   .hero__sub{
-    margin:0 0 22px;font-size:clamp(1.05rem,2.2vw,1.35rem);
-    color:var(--green);line-height:1.7;
+    margin:0 0 22px;font-size:clamp(1.02rem,2.2vw,1.35rem);
+    color:var(--green);line-height:1.7;text-wrap:balance;
   }
   .hero__lede{max-width:44em;font-size:1rem;color:#45413A;}
   .hero__panel{
@@ -273,9 +273,12 @@
     .hero{padding:40px 0 32px;}
     .hero__inner,.wrap,.footer__inner{padding-left:18px;padding-right:18px;}
     .hero__pills li{font-size:.76rem;padding:5px 12px;}
-    .hero__layers li{grid-template-columns:86px 1fr;gap:9px;font-size:.86rem;padding:9px 12px;}
-    .hero__layers b{font-size:.84rem;}
+    .hero__layers li{grid-template-columns:1fr;gap:2px;font-size:.87rem;padding:10px 13px;}
+    .hero__layers b{font-size:.82rem;}
     .hero__panel{padding:18px 16px;gap:14px 20px;}
+    .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 14px;padding-bottom:2px;scrollbar-width:none;}
+    .site-nav::-webkit-scrollbar{display:none;}
+    .site-nav a{flex:0 0 auto;}
     main section{padding:40px 0;}
     .price-card{grid-template-columns:1fr;}
     .price-card__amount{text-align:left;}
@@ -306,11 +309,11 @@
     <nav class="site-nav" aria-label="ページ内メニュー">
       <a href="#layers">三つの視点</a>
       <a href="#about">商品について</a>
-      <a href="#contents">26ページの構成</a>
-      <a href="#delivery">お届け方法</a>
+      <a href="#contents">26ページ</a>
+      <a href="#delivery">お届け</a>
       <a href="#pricing">価格</a>
-      <a href="#refund">返金・キャンセル</a>
-      <a href="#terms">利用規約</a>
+      <a href="#refund">返金</a>
+      <a href="#terms">規約</a>
       <a href="#privacy">プライバシー</a>
       <a href="#contact">お問い合わせ</a>
     </nav>
