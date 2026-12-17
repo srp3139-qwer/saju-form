@@ -1,179 +1,607 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>근거사주연구소 | 보고서 입력 폼</title>
+<title>근거사주연구소 | 사주 × 별자리 × MBTI 맞춤 리포트</title>
+<meta name="description" content="근거사주연구소 — 사주 × 별자리 × MBTI로 읽는 나만의 맞춤 리포트. 미니 사주 보고서 9,900원, 프리미엄 사주 보고서 29,900원. 결제 확인 후 24시간 이내 이메일 PDF 발송.">
+<meta name="theme-color" content="#1f4536">
 <style>
-body{margin:0;background:#F5F2EB;color:#2b2b26;font-family:'Noto Sans KR',sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:28px 20px 60px}
-h1{font-family:serif;color:#2C4A3E;font-size:26px;text-align:center}
-.sub{text-align:center;color:#55554b;line-height:1.8}
-.card{background:#fffdf8;border:1px solid #ddd3bd;border-radius:14px;padding:22px;margin:18px 0}
-label{display:block;font-weight:700;color:#2C4A3E;margin:16px 0 6px}
-input,select{width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #ccc3aa;border-radius:10px;background:#fff}
-.hint{font-size:13px;color:#8a8574;line-height:1.7}
-button{width:100%;padding:16px;font-size:17px;border:0;border-radius:12px;background:#2C4A3E;color:#F5F2EB;cursor:pointer}
-button:disabled{opacity:.65;cursor:default}
-.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.7}
-.chk input{width:auto;margin-top:5px}
-.error{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fbeceb;color:#8a2f27;font-size:14px;line-height:1.7;text-align:center}
-.done{display:none;background:#fffdf8;border:1px solid #ddd3bd;border-radius:14px;padding:26px 22px;margin:18px 0;text-align:center}
-.done h2{font-family:serif;color:#2C4A3E;font-size:22px;margin:0 0 14px}
-.done p{color:#4a4a40;line-height:1.9;margin:10px 0;font-size:15px}
-.done .mark{font-size:30px;color:#2C4A3E;margin-bottom:6px}
-.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-</style></head><body><div class="wrap">
-<h1>근거사주연구소</h1>
-<p class="sub">프리미엄 사주 보고서 입력 폼<br>입력하신 정보로 명식을 계산해, 24시간 이내에 이메일로 보내드립니다.</p>
+:root{
+  --ivory:#F5F1E6;
+  --cream:#FFFDF7;
+  --green:#1f4536;
+  --green-deep:#163629;
+  --green-tint:#EDF3EE;
+  --gold:#B7925A;
+  --gold-soft:#D9BE8A;
+  --gold-line:#E4D3B2;
+  --burgundy:#7C3A34;
+  --ink:#2B2A24;
+  --muted:#7C7666;
+  --line:#E2D7C2;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",Georgia,serif;
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.page{max-width:580px;margin:0 auto;padding:0 0 36px}
 
-<div class="done" id="doneScreen" role="status" aria-live="polite">
-  <div class="mark">✓</div>
-  <h2>접수되었습니다</h2>
-  <p>입력하신 정보로 명식을 계산해 <strong>24시간 이내에 이메일로</strong> 보내드립니다.</p>
-  <p>메일이 보이지 않으면 스팸함도 함께 확인해 주세요.<br>문의: <a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
-</div>
+/* ---------- Hero ---------- */
+.hero{padding:20px 16px 0}
+.hero-card{position:relative;overflow:hidden;text-align:center;color:#F8F4E8;border-radius:24px;padding:34px 22px 30px;
+  background:radial-gradient(120% 90% at 85% 8%,rgba(217,190,138,.22) 0%,rgba(217,190,138,0) 45%),linear-gradient(160deg,#265440 0%,#1f4536 50%,#183a2d 100%);
+  box-shadow:0 20px 34px -24px rgba(22,54,41,.65)}
+.hero-card::before{content:"✦";position:absolute;top:16px;left:20px;color:var(--gold-soft);opacity:.55;font-size:13px;line-height:1}
+.hero-card::after{content:"☾";position:absolute;top:14px;right:22px;color:var(--gold-soft);opacity:.6;font-size:15px;line-height:1}
+.brand{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;font-size:12px;font-weight:700;letter-spacing:.32em;color:var(--gold-soft);padding-left:.32em;line-height:1.4}
+.brand .star{font-size:9px;transform:translateY(-1px)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.4vw,26px);line-height:1.5;letter-spacing:-.01em;margin:0 0 14px;color:#FBF7EC}
+.hero-sub{margin:0 auto 24px;max-width:320px;font-size:14px;line-height:1.85;color:#DED6BF}
+.cta{display:inline-block;background:var(--gold-soft);color:#17382b;font-weight:800;font-size:16px;letter-spacing:.02em;padding:15px 36px;border-radius:999px;text-decoration:none;box-shadow:0 10px 20px -10px rgba(0,0,0,.5);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px rgba(0,0,0,.55)}
+.hero-points{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.hero-points li{font-size:11.5px;color:#CBC2A7;border:1px solid rgba(217,190,138,.32);border-radius:999px;padding:4px 11px;line-height:1.5}
 
-<form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="99d5b542-9498-4472-8f0f-9a806759db1d">
-<input type="hidden" name="subject" value="[근거사주연구소] 새 주문 입력">
-<input type="hidden" name="from_name" value="근거사주연구소">
-<input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
-<div class="card">
-<label for="order_number">주문번호 또는 당근 닉네임 (필수)</label><input id="order_number" name="order_number" required placeholder="당근 채팅에 쓰신 닉네임" autocomplete="off">
-<p class="hint">당근 채팅으로 결제하셨다면 채팅에 쓰신 닉네임을 적어 주세요. 결제 확인 후 제작을 시작합니다.</p>
-<label for="name">이름 (보고서에 적을 이름)</label><input id="name" name="name" required autocomplete="name">
-<label for="email">이메일 (보고서 받을 주소)</label><input id="email" type="email" name="email" required autocomplete="email">
-<label for="gender">성별 (대운 계산용, 선택)</label>
-<select id="gender" name="gender"><option value="">선택 안 함</option><option value="female">여성</option><option value="male">남성</option></select>
-<label for="calendar">생년월일 구분</label>
-<select id="calendar" name="calendar"><option value="gregorian">양력</option><option value="korean_lunar">음력</option></select>
-<label for="birth_date">생년월일</label><input id="birth_date" type="date" name="birth_date" required>
-<label for="leap_month">윤달 여부 (음력인 경우)</label>
-<select id="leap_month" name="leap_month"><option value="no">윤달 아님</option><option value="yes">윤달</option></select>
-<label for="birth_time">출생 시각</label><input id="birth_time" type="time" name="birth_time">
-<p class="hint">시각을 모르시면 비워 두세요. 시주를 제외한 삼주로 작성해 드립니다.</p>
-<label for="place">출생지 (가장 가까운 도시)</label>
-<select id="place" name="place" required>
-<option value="seoul">서울</option>
-<option value="busan">부산</option>
-<option value="incheon">인천</option>
-<option value="daegu">대구</option>
-<option value="daejeon">대전</option>
-<option value="gwangju">광주</option>
-<option value="ulsan">울산</option>
-<option value="suwon">수원</option>
-<option value="seongnam">성남</option>
-<option value="goyang">고양</option>
-<option value="yongin">용인</option>
-<option value="bucheon">부천</option>
-<option value="ansan">안산</option>
-<option value="anyang">안양</option>
-<option value="namyangju">남양주</option>
-<option value="hwaseong">화성</option>
-<option value="cheongju">청주</option>
-<option value="cheonan">천안</option>
-<option value="jeonju">전주</option>
-<option value="pohang">포항</option>
-<option value="changwon">창원</option>
-<option value="gimhae">김해</option>
-<option value="jeju">제주</option>
-<option value="gangneung">강릉</option>
-<option value="chuncheon">춘천</option>
-<option value="wonju">원주</option>
-<option value="mokpo">목포</option>
-<option value="yeosu">여수</option>
-<option value="gyeongju">경주</option>
-<option value="andong">안동</option>
-</select>
-<p class="hint">목록에 없으면 가장 가까운 도시를 골라 주세요. 경도 보정에만 사용합니다.</p>
-</div>
-<div class="card">
-<div class="chk"><input id="consent_privacy" type="checkbox" name="consent_privacy" required><label for="consent_privacy" style="margin:0;font-weight:400;color:#2b2b26">개인정보 수집·이용에 동의합니다. 입력 정보는 보고서 작성에만 사용하며, 발송 후 30일 이내에 삭제합니다.</label></div>
-<div class="chk"><input id="consent_scope" type="checkbox" name="consent_scope" required><label for="consent_scope" style="margin:0;font-weight:400;color:#2b2b26">본 보고서는 전통 명리학 관점의 자료로, 결과를 보장하지 않음을 이해했습니다. 글 작성에 AI의 도움을 받아 검수 후 발송합니다.</label></div>
-<div class="chk"><input id="consent_refund" type="checkbox" name="consent_refund" required><label for="consent_refund" style="margin:0;font-weight:400;color:#2b2b26">개인 맞춤 제작 상품으로, 제작 시작 후에는 환불이 어려울 수 있음에 동의합니다. (파일 결함 시 재발송)</label></div>
-</div>
-<button type="submit" id="submitBtn">입력 완료하고 제출하기</button>
-<p class="error" id="submitError" role="alert"></p>
-<p class="hint" style="text-align:center">문의: srp21@naver.com</p>
-</form>
+/* ---------- Common section ---------- */
+.section{padding:36px 16px 0}
+.eyebrow{display:block;text-align:center;font-size:11px;font-weight:800;letter-spacing:.3em;color:var(--gold);margin:0 0 6px;padding-left:.3em;line-height:1.4}
+.section-title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em;color:var(--green);text-align:center;margin:0 0 4px;line-height:1.45}
+.section-note{margin:0 auto 18px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- Products ---------- */
+.products{display:block}
+.product{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 14px;box-shadow:0 10px 22px -18px rgba(31,69,54,.4)}
+.product.premium{border:1.5px solid #C9A86A;background:linear-gradient(180deg,#FFFDF7 0%,#FAF4E6 100%)}
+.ribbon{position:absolute;top:16px;right:16px;background:var(--burgundy);color:#F8F4E8;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;line-height:1.6}
+.tier{display:block;font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--gold);margin:0 0 2px;line-height:1.5}
+.product h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--green);margin:0 0 7px;line-height:1.4}
+.product .desc{margin:0;font-size:13.5px;color:#4A483E;line-height:1.75}
+.product .extra{margin:7px 0 0;font-size:12.5px;font-weight:700;color:var(--burgundy);line-height:1.6}
+.price{display:flex;align-items:baseline;gap:3px;margin:13px 0 0;color:var(--green);line-height:1}
+.price strong{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.01em}
+.price span{font-size:14px;font-weight:700}
+.coupon{display:inline-block;margin:10px 0 0;font-size:12px;font-weight:700;color:var(--burgundy);background:#F6E9DB;border-radius:8px;padding:4px 10px;line-height:1.6}
+
+/* ---------- Steps ---------- */
+.steps{margin-top:36px;padding:34px 16px 30px;color:#F8F4E8;background:linear-gradient(170deg,#24503e 0%,#1f4536 60%,#1a3c2f 100%)}
+.steps .eyebrow{color:var(--gold-soft)}
+.steps .section-title{color:#FBF7EC}
+.step-list{list-style:none;margin:20px auto 0;padding:0;max-width:480px}
+.step-list li{display:flex;align-items:flex-start;gap:13px;padding:15px 0;border-top:1px solid rgba(248,244,232,.14)}
+.step-list li:last-child{padding-bottom:2px}
+.step-no{flex:0 0 auto;min-width:56px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#1c4032;background:var(--gold-soft);border-radius:6px;padding:4px 7px;margin-top:2px;line-height:1.5}
+.step-body{min-width:0}
+.step-body strong{display:block;font-family:var(--serif);font-size:16px;font-weight:700;color:#FBF7EC;line-height:1.5}
+.step-body p{margin:3px 0 0;font-size:12.5px;line-height:1.65;color:#C6BEA4}
+
+/* ---------- FAQ ---------- */
+.faq-list{margin-top:18px}
+.faq details{background:var(--cream);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:9px;padding:15px 16px;font-size:14px;font-weight:700;color:var(--green);line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq summary .q{flex:0 0 auto;font-family:var(--serif);font-weight:700;color:var(--gold);font-size:15px;line-height:1.5}
+.faq summary .qt{flex:1 1 auto;min-width:0}
+.faq summary::after{content:"+";flex:0 0 auto;margin-left:2px;color:var(--gold);font-size:19px;font-weight:400;line-height:1.2}
+.faq details[open] summary::after{content:"−"}
+.faq .a{margin:0;padding:0 16px 16px 40px;font-size:13px;color:#4A483E;line-height:1.8}
+
+/* ---------- Apply / Form ---------- */
+.apply{padding:38px 16px 0}
+.apply-head{text-align:center;margin-bottom:18px}
+.apply-lead{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px 17px 22px;margin:0 0 14px;box-shadow:0 12px 26px -24px rgba(31,69,54,.5)}
+.card-head{display:flex;align-items:baseline;gap:9px;margin:0 0 2px}
+.card-num{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+.card-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--green);margin:0;line-height:1.5}
+
+.field{margin:18px 0 0;padding:0;border:0;min-width:0}
+.card-head + .field{margin-top:14px}
+.lbl{display:block;font-size:14px;font-weight:700;color:var(--green);line-height:1.5;margin:0 0 7px;padding:0}
+legend.lbl{width:100%}
+.req{display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 6px;border-radius:5px;background:#F4E3DA;color:var(--burgundy);font-size:10.5px;font-weight:700;letter-spacing:.02em;line-height:1.6}
+.tag-opt{display:inline-block;margin-left:6px;font-size:11px;font-weight:500;color:var(--muted);line-height:1.5}
+.hint{margin:7px 0 0;font-size:12px;color:#8A8474;line-height:1.65}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"],input[type="time"],select,textarea{
+  display:block;width:100%;margin:0;padding:13px 14px;font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);
+  background:#FFFEF9;border:1px solid #D9CEB6;border-radius:10px;box-shadow:none;appearance:none;-webkit-appearance:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f4536' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
+input[type="date"],input[type="time"]{min-height:50px}
+textarea{min-height:84px;resize:vertical}
+::placeholder{color:#A9A290;opacity:1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,146,90,.22)}
+input:disabled{background:#F0EBDF;color:#98927F}
+
+.choices{display:flex;flex-direction:column;gap:8px}
+.choices-row{flex-direction:row}
+.choices-row .choice{flex:1 1 0}
+.choice{position:relative;display:block;margin:0}
+.choice input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0}
+.choice span{display:flex;align-items:center;gap:10px;min-height:50px;padding:11px 13px;border:1px solid #D9CEB6;border-radius:11px;background:#FFFEF9;font-size:14.5px;font-weight:500;color:#3C3A31;line-height:1.45;transition:border-color .15s ease,background .15s ease}
+.choice span::before{content:"";flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1.5px solid #C2B79D;background:#fff;transition:border .15s ease}
+.choice input:checked + span{border-color:var(--green);background:var(--green-tint);color:var(--green);font-weight:700;box-shadow:inset 0 0 0 1px var(--green)}
+.choice input:checked + span::before{border:5.5px solid var(--green)}
+.choice input:focus-visible + span{outline:2px solid var(--gold);outline-offset:2px}
+
+.time-row{display:flex;align-items:center;gap:12px}
+.time-row input[type="time"]{flex:1 1 auto;min-width:0}
+.chk-inline{display:flex;align-items:center;gap:7px;flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--green);cursor:pointer;white-space:nowrap;margin:0;line-height:1.4}
+.chk-inline input{width:20px;height:20px;margin:0;accent-color:var(--green)}
+.field-sub{margin-top:12px}
+
+.chk{display:flex;align-items:flex-start;gap:10px;margin:13px 0 0;font-size:13px;line-height:1.7;color:#44423A;cursor:pointer}
+.chk:first-of-type{margin-top:12px}
+.chk input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)}
+.chk b{color:var(--green);font-weight:700}
+
+.submit{display:block;width:100%;margin:4px 0 0;padding:17px 16px;border:0;border-radius:14px;background:linear-gradient(160deg,#265440 0%,#1f4536 100%);color:#FBF7EC;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;line-height:1.4;cursor:pointer;box-shadow:0 14px 24px -16px rgba(31,69,54,.75);transition:transform .15s ease}
+.submit:active{transform:translateY(1px)}
+.submit:disabled{opacity:.62;cursor:default}
+.error{display:none;margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#F8E7E3;color:var(--burgundy);font-size:13px;line-height:1.7;text-align:center}
+.inquiry{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.8}
+.inquiry a{color:var(--green);font-weight:700}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+
+.done{display:none;background:var(--cream);border:1px solid var(--gold-line);border-radius:20px;padding:30px 22px;margin:0 0 14px;text-align:center;box-shadow:0 16px 30px -24px rgba(31,69,54,.5)}
+.done .mark{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--green);color:#F8F4E8;font-size:24px;line-height:52px;font-weight:700}
+.done h2{font-family:var(--serif);font-size:21px;color:var(--green);margin:0 0 12px;line-height:1.4}
+.done-lead{font-size:15.5px;font-weight:700;color:#2F2D26;line-height:1.7;margin:0 0 10px !important}
+.done p{font-size:13.5px;color:#4C4A40;line-height:1.85;margin:8px 0}
+.done a{color:var(--green);font-weight:700}
+.done h2:focus{outline:none}
+
+.foot{margin:32px 16px 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:#918A77;line-height:1.9}
+.foot strong{font-family:var(--serif);color:var(--green);letter-spacing:.08em;font-weight:700;font-size:12.5px}
+
+@media (min-width:540px){
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .products .product{margin:0}
+  .steps{border-radius:0 0 24px 24px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-card">
+      <p class="brand"><span class="star" aria-hidden="true">✦</span><span>근거사주연구소</span><span class="star" aria-hidden="true">✦</span></p>
+      <h1>사주 × 별자리 × MBTI로<br>읽는 나만의 맞춤 리포트</h1>
+      <p class="hero-sub">여백과 군더더기 없이 알차게,<br>결제 확인 후 24시간 이내 이메일 PDF 발송</p>
+      <a class="cta" href="#apply">지금 신청하기 ↓</a>
+      <ul class="hero-points">
+        <li>당근 채팅 결제</li>
+        <li>24시간 내 PDF 발송</li>
+        <li>개인정보 30일 삭제</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="section" id="products" aria-labelledby="productsTitle">
+    <span class="eyebrow">REPORT</span>
+    <h2 class="section-title" id="productsTitle">상품 안내</h2>
+    <p class="section-note">가볍게 나를 보는 미니, 깊이 들여다보는 프리미엄.</p>
+    <div class="products">
+      <article class="product">
+        <span class="tier">MINI</span>
+        <h3>미니 사주 보고서</h3>
+        <p class="desc">핵심 성향·재물·연애·올해 포인트 압축판</p>
+        <p class="price"><strong>9,900</strong><span>원</span></p>
+        <p class="coupon">단골 쿠폰 적용 시 8,900원</p>
+      </article>
+      <article class="product premium">
+        <span class="ribbon">추천</span>
+        <span class="tier">PREMIUM</span>
+        <h3>프리미엄 사주 보고서</h3>
+        <p class="desc">10년 대운 + 2027 12개월 월운 + 궁금한 질문 2가지 맞춤 풀이</p>
+        <p class="extra">＋ 궁합 선택 가능</p>
+        <p class="price"><strong>29,900</strong><span>원</span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="steps" aria-labelledby="stepsTitle">
+    <span class="eyebrow">HOW TO ORDER</span>
+    <h2 class="section-title" id="stepsTitle">진행 순서</h2>
+    <ol class="step-list">
+      <li>
+        <span class="step-no">STEP 1</span>
+        <div class="step-body">
+          <strong>신청서 작성</strong>
+          <p>아래 신청서에 필요한 정보를 적어 제출해 주세요.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">STEP 2</span>
+        <div class="step-body">
+          <strong>당근 채팅 결제 안내</strong>
+          <p>신청을 확인한 뒤 당근 채팅으로 결제 방법을 안내드립니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">STEP 3</span>
+        <div class="step-body">
+          <strong>24시간 내 이메일 PDF 발송</strong>
+          <p>결제가 확인되면 24시간 이내에 이메일로 PDF를 보내드립니다.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faqTitle">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="section-title" id="faqTitle">자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details>
+        <summary><span class="q">Q</span><span class="qt">출생시각을 모르면 어떻게 하나요?</span></summary>
+        <p class="a">신청서에서 ‘출생시각 모름’에 체크해 주세요. 시주를 제외한 삼주(연주·월주·일주)로 작성하고, 시주가 빠졌다는 점을 보고서에 밝혀 드립니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">보고서는 언제 받을 수 있나요?</span></summary>
+        <p class="a">당근 채팅으로 결제가 확인된 후 24시간 이내에 신청서에 적어 주신 이메일로 PDF를 보내드립니다. 메일이 보이지 않으면 스팸함도 함께 확인해 주세요.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">환불 규정은 어떻게 되나요?</span></summary>
+        <p class="a">제작을 시작하기 전에는 전액 환불해 드립니다. 개인 맞춤 제작 상품이라 제작 시작 후에는 환불이 어렵고, 파일에 결함이 있으면 다시 보내드립니다.</p>
+      </details>
+      <details>
+        <summary><span class="q">Q</span><span class="qt">개인정보는 어떻게 처리되나요?</span></summary>
+        <p class="a">입력하신 정보는 보고서 작성에만 사용하며, 발송 후 30일 이내에 삭제합니다. 결제가 이뤄지지 않은 신청도 동일하게 30일 이내 삭제합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ APPLY ============ -->
+  <section class="apply" id="apply" aria-labelledby="applyTitle">
+    <div class="apply-head">
+      <span class="eyebrow">APPLY</span>
+      <h2 class="section-title" id="applyTitle">신청서 작성</h2>
+      <p class="apply-lead">작성해서 제출해 주시면 당근 채팅으로 결제 안내를 드립니다.</p>
+    </div>
+
+    <div class="done" id="doneScreen" role="status" aria-live="polite">
+      <div class="mark" aria-hidden="true">✓</div>
+      <h2>신청 접수 완료</h2>
+      <p class="done-lead">신청이 접수되었습니다! 당근 채팅으로 결제 안내를 드립니다.</p>
+      <p>결제가 확인되면 <strong>24시간 이내</strong>에 신청서에 적어 주신 이메일로 PDF를 보내드립니다.</p>
+      <p>메일이 보이지 않으면 스팸함도 함께 확인해 주세요.<br>문의: <a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+    </div>
+
+    <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="99d5b542-9498-4472-8f0f-9a806759db1d">
+      <input type="hidden" name="subject" value="[근거사주연구소] 새 주문 입력">
+      <input type="hidden" name="from_name" value="근거사주연구소">
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <!-- 01 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">01</span><h3 class="card-title">신청 정보</h3></div>
+
+        <fieldset class="field">
+          <legend class="lbl">신청 상품<span class="req">필수</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="product" value="mini" required><span>미니 사주 보고서 (9,900원)</span></label>
+            <label class="choice"><input type="radio" name="product" value="premium"><span>프리미엄 사주 보고서 (29,900원)</span></label>
+            <label class="choice"><input type="radio" name="product" value="consult"><span>상담 먼저 받을게요</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="lbl" for="order_number">당근 닉네임 또는 주문번호<span class="req">필수</span></label>
+          <input type="text" id="order_number" name="order_number" required autocomplete="off" placeholder="예: 당근 닉네임 또는 주문번호">
+          <p class="hint">당근 채팅에 쓰시는 닉네임을 적어 주세요. 주문번호가 있으면 함께 적어 주셔도 좋습니다.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="name">보고서에 적을 이름<span class="req">필수</span><span class="tag-opt">닉네임 가능</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="보고서 표지에 들어갈 이름">
+        </div>
+
+        <fieldset class="field">
+          <legend class="lbl">성별<span class="req">필수</span><span class="tag-opt">대운 방향 계산용</span></legend>
+          <div class="choices choices-row">
+            <label class="choice"><input type="radio" name="gender" value="female" required><span>여성</span></label>
+            <label class="choice"><input type="radio" name="gender" value="male"><span>남성</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="lbl">양력 · 음력 구분<span class="req">필수</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="calendar" value="solar" required><span>양력</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="lunar_plain"><span>음력(평달)</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="lunar_leap"><span>음력(윤달)</span></label>
+            <label class="choice"><input type="radio" name="calendar" value="unknown"><span>잘 모르겠어요</span></label>
+          </div>
+          <p class="hint">생년월일을 아시는 양력·음력 그대로 골라 주세요. 확실하지 않으면 ‘잘 모르겠어요’를 선택해 주세요.</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="lbl" for="birth_date">생년월일<span class="req">필수</span></label>
+          <input type="date" id="birth_date" name="birth_date" required>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="birth_time">출생시각<span class="req" id="timeReq">필수</span><span class="tag-opt">모르면 체크</span></label>
+          <div class="time-row">
+            <input type="time" id="birth_time" name="birth_time">
+            <label class="chk-inline" for="birth_time_unknown"><input type="checkbox" id="birth_time_unknown" name="birth_time_unknown" value="yes">출생시각 모름</label>
+          </div>
+          <p class="hint" id="timeHint">출생시각을 모르시면 ‘출생시각 모름’에 체크해 주세요. 시주를 제외한 삼주로 작성해 드립니다.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="place">출생지<span class="req">필수</span></label>
+          <select id="place" name="place" required>
+            <option value="" disabled selected>출생지를 선택해 주세요</option>
+            <option value="seoul">서울</option>
+            <option value="busan">부산</option>
+            <option value="incheon">인천</option>
+            <option value="daegu">대구</option>
+            <option value="daejeon">대전</option>
+            <option value="gwangju">광주</option>
+            <option value="ulsan">울산</option>
+            <option value="suwon">수원</option>
+            <option value="seongnam">성남</option>
+            <option value="goyang">고양</option>
+            <option value="yongin">용인</option>
+            <option value="bucheon">부천</option>
+            <option value="ansan">안산</option>
+            <option value="anyang">안양</option>
+            <option value="namyangju">남양주</option>
+            <option value="hwaseong">화성</option>
+            <option value="cheongju">청주</option>
+            <option value="cheonan">천안</option>
+            <option value="jeonju">전주</option>
+            <option value="pohang">포항</option>
+            <option value="changwon">창원</option>
+            <option value="gimhae">김해</option>
+            <option value="jeju">제주</option>
+            <option value="seogwipo">서귀포</option>
+            <option value="gangneung">강릉</option>
+            <option value="chuncheon">춘천</option>
+            <option value="wonju">원주</option>
+            <option value="mokpo">목포</option>
+            <option value="yeosu">여수</option>
+            <option value="gyeongju">경주</option>
+            <option value="andong">안동</option>
+            <option value="other">기타 (직접 입력)</option>
+          </select>
+          <p class="hint">가장 가까운 주요 도시를 골라 주세요. 경도 보정에만 사용합니다.</p>
+          <div class="field field-sub" id="placeOtherWrap" hidden>
+            <label class="lbl" for="place_other">출생지 직접 입력<span class="req">필수</span></label>
+            <input type="text" id="place_other" name="place_other" placeholder="예: 경기도 성남시, 제주 서귀포시, 일본 오사카">
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">02</span><h3 class="card-title">나에 대한 정보</h3></div>
+
+        <div class="field">
+          <label class="lbl" for="mbti">MBTI<span class="tag-opt">선택</span></label>
+          <select id="mbti" name="mbti">
+            <option value="">모름 / 선택 안 함</option>
+            <option value="ISTJ">ISTJ</option>
+            <option value="ISFJ">ISFJ</option>
+            <option value="INFJ">INFJ</option>
+            <option value="INTJ">INTJ</option>
+            <option value="ISTP">ISTP</option>
+            <option value="ISFP">ISFP</option>
+            <option value="INFP">INFP</option>
+            <option value="INTP">INTP</option>
+            <option value="ESTP">ESTP</option>
+            <option value="ESFP">ESFP</option>
+            <option value="ENFP">ENFP</option>
+            <option value="ENTP">ENTP</option>
+            <option value="ESTJ">ESTJ</option>
+            <option value="ESFJ">ESFJ</option>
+            <option value="ENFJ">ENFJ</option>
+            <option value="ENTJ">ENTJ</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="phone">연락처<span class="tag-opt">선택 · 결제 안내용</span></label>
+          <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="email">받으실 이메일 주소<span class="req">필수</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="example@email.com">
+          <p class="hint">완성된 PDF 보고서를 보내드릴 주소입니다. 오타가 없는지 꼭 확인해 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="questions">궁금한 질문<span class="tag-opt">선택 · 프리미엄 신청자용</span></label>
+          <textarea id="questions" name="questions" rows="3" placeholder="궁금한 질문을 최대 2가지 적어 주세요. (예: 1. 올해 이직운은 어때요? 2. 재물운이 좋은 달은 언제인가요?)"></textarea>
+          <p class="hint">프리미엄 사주 보고서에 맞춤 풀이로 담아 드립니다. 최대 2가지까지 적어 주세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="partner_info">궁합 상대 정보<span class="tag-opt">선택 · 궁합 선택 시</span></label>
+          <textarea id="partner_info" name="partner_info" rows="2" placeholder="상대 분의 생년월일 · 출생시각 · 양력/음력 (아는 만큼)"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="memo">추가로 전하고 싶은 말<span class="tag-opt">선택</span></label>
+          <textarea id="memo" name="memo" rows="2" placeholder="그 밖에 전하고 싶은 내용이 있으면 자유롭게 적어 주세요."></textarea>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="card">
+        <div class="card-head"><span class="card-num">03</span><h3 class="card-title">확인 및 동의</h3></div>
+
+        <label class="chk"><input type="checkbox" id="consent_privacy" name="consent_privacy" required><span><b>개인정보 수집·이용 동의</b> — 입력하신 정보는 보고서 작성에만 사용하며, 발송 후 30일 이내에 삭제합니다. 결제가 이뤄지지 않은 신청도 동일하게 30일 이내에 삭제합니다.</span></label>
+        <label class="chk"><input type="checkbox" id="consent_scope" name="consent_scope" required><span><b>전통 명리학 참고 자료</b> — 이 보고서는 전통 명리학 관점의 참고 자료이며, 결과를 보장하지 않음을 이해했습니다. (글 작성에 AI의 도움을 받아 검수 후 발송합니다.)</span></label>
+        <label class="chk"><input type="checkbox" id="consent_refund" name="consent_refund" required><span><b>맞춤 제작 환불 규정</b> — 개인 맞춤 제작 상품으로 제작 시작 전에는 전액 환불해 드리며, 제작 시작 후에는 환불이 어렵습니다. (파일 결함 시 재발송)</span></label>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit">신청서 제출하기</button>
+      <p class="error" id="submitError" role="alert"></p>
+      <p class="inquiry">문의: <a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+    </form>
+  </section>
+
+  <footer class="foot">
+    <strong>근거사주연구소</strong><br>
+    사주 × 별자리 × MBTI, 나를 읽는 가장 근거 있는 방법
+  </footer>
+
 </div>
 <script>
 (function () {
   var CONFIG = {
     endpoint: "https://api.web3forms.com/submit",
     accessKey: "99d5b542-9498-4472-8f0f-9a806759db1d",
-    subjectPrefix: "[근거사주연구소] 새 주문",
+    subject: "[근거사주연구소] 새 주문 입력",
     fromName: "근거사주연구소",
     inquiryEmail: "srp21@naver.com",
-    formVersion: "2026-12-16-ko"
+    formVersion: "2026-12-17-ko-landing"
   };
 
   var form = document.getElementById("orderForm");
   var btn = document.getElementById("submitBtn");
   var errBox = document.getElementById("submitError");
   var done = document.getElementById("doneScreen");
+  var timeInput = document.getElementById("birth_time");
+  var timeUnknown = document.getElementById("birth_time_unknown");
+  var timeReq = document.getElementById("timeReq");
+  var timeHint = document.getElementById("timeHint");
+  var placeSel = document.getElementById("place");
+  var placeOtherWrap = document.getElementById("placeOtherWrap");
+  var placeOther = document.getElementById("place_other");
   var submitting = false;
+  var TIME_HINT_DEFAULT = "출생시각을 모르시면 ‘출생시각 모름’에 체크해 주세요. 시주를 제외한 삼주로 작성해 드립니다.";
+  var TIME_HINT_UNKNOWN = "출생시각 모름 선택됨 · 시주를 제외한 삼주(연주·월주·일주)로 작성합니다.";
+
+  function syncTime() {
+    if (timeUnknown.checked) {
+      timeInput.value = "";
+      timeInput.disabled = true;
+      timeInput.required = false;
+      timeReq.hidden = true;
+      timeHint.textContent = TIME_HINT_UNKNOWN;
+    } else {
+      timeInput.disabled = false;
+      timeInput.required = true;
+      timeReq.hidden = false;
+      timeHint.textContent = TIME_HINT_DEFAULT;
+    }
+  }
+
+  function syncPlace() {
+    var other = placeSel.value === "other";
+    placeOtherWrap.hidden = !other;
+    placeOther.required = other;
+    if (!other) { placeOther.value = ""; }
+  }
+
+  timeUnknown.addEventListener("change", syncTime);
+  placeSel.addEventListener("change", syncPlace);
+  syncTime();
+  syncPlace();
 
   function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
-  function pad(n) { return ("0" + n).slice(-2); }
-  function placeLabel() {
-    var sel = document.getElementById("place");
-    return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : "";
+  function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
+  function radioEl(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
+  function radioVal(name) { var el = radioEl(name); return el ? el.value : ""; }
+  function radioLabel(name) {
+    var el = radioEl(name);
+    if (!el) { return ""; }
+    var sp = el.parentNode ? el.parentNode.querySelector("span") : null;
+    return sp ? sp.textContent.replace(/\s+/g, " ").trim() : el.value;
   }
+  function pad2(n) { return ("0" + n).slice(-2); }
   function nowKST(iso) {
     try {
       var d = new Date(iso);
       return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) + " (한국시간)";
     } catch (e) { return iso; }
   }
+  function placeLabel() {
+    if (placeSel.value === "other") {
+      return placeOther.value.trim() || "기타";
+    }
+    return (placeSel.selectedIndex >= 0) ? placeSel.options[placeSel.selectedIndex].text : "";
+  }
 
   function buildPayload() {
-    var genderText = val("gender") === "female" ? "여성" : val("gender") === "male" ? "남성" : "(선택 안 함)";
-    var calendar = val("calendar") === "korean_lunar" ? "음력" : "양력";
-    var leap = calendar === "음력" ? (val("leap_month") === "yes" ? "윤달" : "윤달 아님") : "-";
-    var time = val("birth_time");
+    var product = radioVal("product");
+    var productText = radioLabel("product");
+    var gender = radioVal("gender");
+    var genderText = gender === "female" ? "여성" : gender === "male" ? "남성" : "";
+    var calendar = radioVal("calendar");
+    var calendarText = radioLabel("calendar");
+    var time = timeUnknown.checked ? "" : val("birth_time");
+    var placeVal = placeSel.value;
+    var placeText = placeLabel();
     var submitted = new Date().toISOString();
-    var place = placeLabel();
-
+    var mbti = val("mbti");
     var summary = {
       form_version: CONFIG.formVersion,
       submitted_at: submitted,
+      product: product,
+      product_label: productText,
       order_number: val("order_number").trim(),
       name: val("name").trim(),
-      email: val("email").trim(),
-      gender: val("gender"),
-      calendar: val("calendar"),
+      gender: gender,
+      calendar: calendar,
       birth_date: val("birth_date"),
-      leap_month: val("leap_month"),
       birth_time: time || null,
-      birth_time_unknown: !time,
-      place: val("place"),
-      place_label: place,
+      birth_time_unknown: !!timeUnknown.checked || !time,
+      place: placeVal,
+      place_label: placeText,
+      place_other: placeVal === "other" ? placeOther.value.trim() : "",
+      mbti: mbti || null,
+      phone: val("phone").trim(),
+      email: val("email").trim(),
+      questions: val("questions").trim(),
+      partner_info: val("partner_info").trim(),
+      memo: val("memo").trim(),
       consents: {
-        privacy_deletion_30days: !!document.getElementById("consent_privacy").checked,
-        interpretation_scope: !!document.getElementById("consent_scope").checked,
-        no_refund_after_start: !!document.getElementById("consent_refund").checked
+        privacy_deletion_30days: checked("consent_privacy"),
+        interpretation_scope: checked("consent_scope"),
+        refund_policy: checked("consent_refund")
       },
       meta: { locale: navigator.language || "", referrer: document.referrer || "" }
     };
 
     var web3 = {
       access_key: CONFIG.accessKey,
-      subject: CONFIG.subjectPrefix + " — " + summary.name,
+      subject: CONFIG.subject,
       from_name: CONFIG.fromName,
       email: summary.email,
       botcheck: false,
-      "주문 구분": summary.order_number,
+      "신청 상품": productText,
+      "당근 닉네임/주문번호": summary.order_number,
       "이름": summary.name,
-      "이메일": summary.email,
       "성별": genderText,
-      "양력/음력": calendar,
+      "양력/음력": calendarText,
       "생년월일": summary.birth_date,
-      "윤달": leap,
-      "출생시각": time ? (time.split(":")[0] + "시 " + time.split(":")[1] + "분") : "모름 (시주 제외하고 작성)",
-      "출생지": place,
+      "출생시각": time ? (time.split(":")[0] + "시 " + time.split(":")[1] + "분") : "모름 (시주 제외, 삼주 작성)",
+      "출생지": placeText,
+      "MBTI": mbti || "선택 안 함",
+      "연락처": summary.phone || "-",
+      "이메일": summary.email,
+      "궁금한 질문": summary.questions || "-",
+      "궁합 상대 정보": summary.partner_info || "-",
+      "추가 메모": summary.memo || "-",
       "동의": "개인정보 30일 내 삭제: " + (summary.consents.privacy_deletion_30days ? "동의" : "미동의")
-        + " / 결과 미보장·AI 활용 고지: " + (summary.consents.interpretation_scope ? "동의" : "미동의")
-        + " / 제작 시작 후 환불 불가: " + (summary.consents.no_refund_after_start ? "동의" : "미동의"),
+        + " / 전통 명리학 참고 자료·AI 활용 고지: " + (summary.consents.interpretation_scope ? "동의" : "미동의")
+        + " / 맞춤 제작 환불 규정: " + (summary.consents.refund_policy ? "동의" : "미동의"),
       "접수 시각": nowKST(submitted),
       "폼 버전": summary.form_version,
       "입력 데이터(JSON)": JSON.stringify(summary)
@@ -184,7 +612,7 @@ button:disabled{opacity:.65;cursor:default}
   function finish() {
     form.style.display = "none";
     done.style.display = "block";
-    window.scrollTo(0, 0);
+    try { done.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { window.scrollTo(0, 0); }
     try { var h = done.querySelector("h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } } catch (e) {}
   }
 
@@ -192,13 +620,13 @@ button:disabled{opacity:.65;cursor:default}
     errBox.textContent = message || "제출하지 못했습니다. 통신 환경을 확인하신 뒤 다시 한 번 시도해 주세요.";
     errBox.style.display = "block";
     btn.disabled = false;
-    btn.textContent = "입력 완료하고 제출하기";
+    btn.textContent = "신청서 제출하기";
   }
 
   form.addEventListener("submit", function (e) {
     if (!form.checkValidity()) { return; } /* 브라우저 기본 검증 안내에 맡김 */
     e.preventDefault();
-    if (submitting) return;
+    if (submitting) { return; }
 
     var built = buildPayload();
     if (document.querySelector('input[name="botcheck"]').checked) { finish(); return; } /* 스팸 봇 */
@@ -222,7 +650,7 @@ button:disabled{opacity:.65;cursor:default}
     }).then(function () {
       finish();
     }).catch(function (err) {
-      if (window.console && console.error) console.error("submit failed:", err);
+      if (window.console && console.error) { console.error("submit failed:", err); }
       fail();
     }).then(function () {
       submitting = false;
@@ -230,4 +658,5 @@ button:disabled{opacity:.65;cursor:default}
   });
 })();
 </script>
-</body></html>
+</body>
+</html>
