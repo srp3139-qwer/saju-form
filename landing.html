@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#F5F2EB" />
-<title>四柱推命 プレミアム鑑定書 2027｜命式の根拠をたどる、あなただけの全26ページ</title>
-<meta name="description" content="生年月日・出生時刻・出生地から命式を計算し、2027年の12か月を月ごとに読み解く、A4・全26ページの日本語PDF鑑定書。4,980円（税込）。入力フォーム送信後24時間以内にメールでお届けします。" />
+<title>四柱ノート（SAJUNOTE）｜星座 × 四柱推命 × 16タイプで読み解く、プレミアム鑑定書 2027（全26ページ）</title>
+<meta name="description" content="四柱ノート（SAJUNOTE）のプレミアム鑑定書 2027。星座（外側の顔）× 四柱推命（生まれ持ったエネルギー）× 16タイプ（ふだんの行動）の三層分析と、2027年の12か月の流れを読む、A4・全26ページの日本語PDF。4,980円（税込）。フォーム送信後24時間以内にメールでお届けします。" />
 <style>
   :root{
     --ivory:#F5F2EB;
@@ -117,6 +117,26 @@
   .btn--primary:hover{filter:brightness(1.08);opacity:1;}
   .btn--ghost{border-color:var(--gold);color:var(--green);background:transparent;}
   .btn--ghost:hover{background:var(--gold-soft);opacity:1;}
+
+  /* ---------- three layers ---------- */
+  .hero__brand{margin:0 0 14px;font-size:.74rem;font-weight:600;letter-spacing:.24em;color:var(--gold);}
+  .hero__pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0 0 16px;padding:0;}
+  .hero__pills li{font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--green);background:var(--paper);border:1px solid var(--gold);border-radius:99px;padding:6px 15px;line-height:1.4;}
+  .hero__pills li.x{font-size:.7rem;color:var(--gold);background:none;border:0;padding:0;}
+  .hero__layers{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;max-width:660px;}
+  .hero__layers li{display:grid;grid-template-columns:122px 1fr;gap:12px;align-items:baseline;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:.9rem;color:#45413A;}
+  .hero__layers b{color:var(--green);font-size:.88rem;letter-spacing:.04em;}
+  .hero__layer-note{margin:10px 0 0;font-size:.87rem;color:var(--muted);}
+  .layer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px;}
+  .layer{padding:22px 22px 18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;}
+  .layer__head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+  .layer__no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;}
+  .layer h3{margin:0;font-size:1.16rem;line-height:1.4;}
+  .layer__en{display:block;font-size:.6rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-top:2px;}
+  .layer__role{display:inline-block;margin:2px 0 9px;padding:3px 11px;border-radius:99px;background:var(--gold-soft);color:#4B3F28;font-size:.75rem;font-weight:600;}
+  .layer p{margin:0;font-size:.92rem;color:#4C483F;}
+  .layer-together{margin-top:16px;padding:18px 22px;background:var(--green);color:#E6EDE5;border-radius:16px;font-size:.94rem;}
+  .layer-together b{color:#FFFDF8;}
 
   /* ---------- sections ---------- */
   main section{padding:54px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px;}
@@ -275,11 +295,12 @@
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="brand" href="#top" aria-label="四柱推命 プレミアム鑑定書 2027 トップへ">
-      <b class="serif">四柱推命 プレミアム鑑定書 2027</b>
-      <small>Premium Saju Report 2027</small>
+    <a class="brand" href="#top" aria-label="四柱ノート（SAJUNOTE）トップへ">
+      <b class="serif">四柱ノート（SAJUNOTE）</b>
+      <small>Premium Report 2027</small>
     </a>
     <nav class="site-nav" aria-label="ページ内メニュー">
+      <a href="#layers">三つの視点</a>
       <a href="#about">商品について</a>
       <a href="#contents">26ページの構成</a>
       <a href="#delivery">お届け方法</a>
@@ -297,13 +318,25 @@
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__inner">
-      <p class="eyebrow">Premium Saju Report 2027</p>
-      <h1 class="serif" id="hero-title">四柱推命 プレミアム鑑定書 2027</h1>
-      <p class="hero__sub serif">命式の根拠をたどる、あなただけの全26ページ。</p>
+      <p class="hero__brand">✦ 四柱ノート（SAJUNOTE） ✦</p>
+      <ul class="hero__pills" aria-label="三つの視点">
+        <li>星座</li><li class="x" aria-hidden="true">×</li>
+        <li>四柱推命</li><li class="x" aria-hidden="true">×</li>
+        <li>16タイプ（MBTI）</li>
+      </ul>
+      <h1 class="serif" id="hero-title">星座 × 四柱推命 × 16タイプで<br />読み解く、あなただけの鑑定書</h1>
+      <p class="hero__sub serif">四柱ノート（SAJUNOTE） プレミアム鑑定書 2027 ― 全26ページ</p>
       <p class="hero__lede">
-        生年月日・出生時刻・出生地から命式を計算し、2027年の12か月を月ごとに読み解く、A4・全26ページのPDF鑑定書（日本語）です。
-        無料占いの短い結果ではなく、命式のどの文字から、どんな根拠でそう読んだのかを、ページごとに確かめながら読める一冊です。
+        生年月日・出生時刻・出生地から命式を計算し、星座と16タイプを重ねて、2027年の12か月まで月ごとに読み解く、A4・全26ページのPDF鑑定書（日本語）です。
+        無料占いの短い結果ではなく、三つの視点がどこで重なり、どこでずれるのかを、根拠とともに確かめながら読める一冊です。
       </p>
+
+      <ul class="hero__layers">
+        <li><b>星座</b><span>外側の顔 ― 人から見える第一印象</span></li>
+        <li><b>四柱推命</b><span>生まれ持ったエネルギー ― 命式と10年ごとの運気</span></li>
+        <li><b>16タイプ</b><span>ふだんの行動 ― 実際の思考と行動のクセ</span></li>
+      </ul>
+      <p class="hero__layer-note">三つを重ねると、「なぜそう動くのか」まで見えてきます。</p>
 
       <div class="hero__panel">
         <div class="price-block">
@@ -312,14 +345,52 @@
           <span class="price-block__note">買い切り・追加料金なし</span>
         </div>
         <ul class="hero__facts">
+          <li>星座 × 四柱推命 × 16タイプの三層分析（全26ページ）</li>
           <li>デジタルコンテンツ（PDF・A4・全26ページ・日本語）</li>
           <li>入力フォーム送信後、24時間以内にメールでお届け</li>
           <li>お支払いは Dodo Payments のセキュアなチェックアウト</li>
         </ul>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#pricing">価格とお申し込み</a>
-          <a class="btn btn--ghost" href="#contents">26ページの構成を見る</a>
+          <a class="btn btn--ghost" href="./?channel=dodo">ご購入者様：入力フォームへ</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THREE LAYERS ================= -->
+  <section id="layers" aria-labelledby="layers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker">Three Layers</p>
+        <h2 class="serif" id="layers-title">三つの視点を、ひとつに重ねる</h2>
+        <p class="section-lede">
+          星座・四柱推命・16タイプ。同じあなたを三方向から読み、重なるところと、ずれるところを一枚の鑑定書にまとめます。
+          ひとつの占いだけで「当たっている・いない」を決めず、三つの層が交わるところに、その人らしさが表れます。
+        </p>
+      </div>
+
+      <div class="layer-grid">
+        <article class="layer">
+          <div class="layer__head"><span class="layer__no">01</span><h3 class="serif">星座<span class="layer__en">Western Astrology</span></h3></div>
+          <span class="layer__role">外側の顔・第一印象</span>
+          <p>太陽星座から、人から見える雰囲気と、本来の輝き方を読みます。言葉にしていない本音の出方も、ここに表れます。</p>
+        </article>
+        <article class="layer">
+          <div class="layer__head"><span class="layer__no">02</span><h3 class="serif">四柱推命<span class="layer__en">Four Pillars</span></h3></div>
+          <span class="layer__role">生まれ持ったエネルギー</span>
+          <p>生年月日と出生時刻から命式を立て、性格の型・才能・気の偏り・10年ごとの運気の巡りを読みます。</p>
+        </article>
+        <article class="layer">
+          <div class="layer__head"><span class="layer__no">03</span><h3 class="serif">16タイプ（MBTI）<span class="layer__en">16 Types</span></h3></div>
+          <span class="layer__role">ふだんの行動・思考のクセ</span>
+          <p>日々の選択や人づきあいで表れる、実際の行動のクセを重ねます。タイプが未入力でも、命式から推定して読みます。</p>
+        </article>
+      </div>
+
+      <div class="layer-together">
+        <b>三層が重なると、言葉が具体的になります。</b><br />
+        「蠍座だから集中する」「比肩だから自分で決める」「INFJだから人の可能性を見る」――別々の説明ではなく、同じ場面でどう表れるかまで一続きに読めるのが、この鑑定書の特長です。
       </div>
     </div>
   </section>
@@ -331,12 +402,16 @@
         <p class="section-kicker">About the Report</p>
         <h2 class="serif" id="about-title">商品について</h2>
         <p class="section-lede">
-          「なぜそう読めるのか」まで書いてある、四柱推命の鑑定書です。
-          命式の計算は天文データに基づく計算エンジンで行い、読み方の根拠を一つずつ示します。
+          「なぜそう読めるのか」まで書いてある、三層の鑑定書です。
+          星座・四柱推命・16タイプを重ね、命式の計算は天文データに基づく計算エンジンで行い、読み方の根拠を一つずつ示します。
         </p>
       </div>
 
       <div class="cards">
+        <div class="card">
+          <h4 class="serif">三層の重ね読み</h4>
+          <p>星座（外側の顔）・四柱推命（生まれ持ったエネルギー）・16タイプ（ふだんの行動）を重ね、同じ人を三方向から読みます。一つの占いだけでは出ない「なぜそう動くのか」までつながります。</p>
+        </div>
         <div class="card">
           <h4 class="serif">計算の正確さ</h4>
           <p>年柱・月柱は立春と各節入りの正確な時刻で判定します。出生地の経度による時刻補正（経度1度につき4分）も反映し、計算の前提を本文に明記します。</p>
@@ -374,39 +449,49 @@
         <p class="section-kicker">What's Inside</p>
         <h2 class="serif" id="contents-title">26ページの構成</h2>
         <p class="section-lede">
-          A4縦・全26ページ。表紙から2027年12月の月運まで、すべてお一人の命式をもとに作成します。
+          A4縦・全26ページ。表紙から2027年12月の月の流れまで、すべてお一人の命式と星座・16タイプをもとに作成します。
         </p>
       </div>
 
       <div class="toc-grid">
         <ul class="toc-list">
           <li><span>01</span><span>表紙（お名前入り）</span></li>
-          <li><span>02</span><span>はじめに・読み方の範囲</span></li>
-          <li><span>03</span><span>命式（年柱・月柱・日柱・時柱、通変星、蔵干）</span></li>
-          <li><span>04</span><span>月令と五行の配置</span></li>
-          <li><span>05</span><span>気質</span></li>
-          <li><span>06</span><span>才能</span></li>
-          <li><span>07</span><span>通変星と内側の緊張</span></li>
-          <li><span>08</span><span>総合的な読み方</span></li>
+          <li><span>02</span><span>キャラクターカード（星座・四柱推命・16タイプ）</span></li>
+          <li><span>03</span><span>三つの層で読む性格</span></li>
+          <li><span>04</span><span>強み・弱み・決め方</span></li>
+          <li><span>05</span><span>才能・人生キーワード</span></li>
+          <li><span>06</span><span>仕事</span></li>
+          <li><span>07</span><span>ぶつかるパターン</span></li>
+          <li><span>08</span><span>お金・投資</span></li>
+          <li><span>09</span><span>お金が入りやすい年</span></li>
+          <li><span>10</span><span>恋愛</span></li>
+          <li><span>11</span><span>夫婦運</span></li>
+          <li><span>12</span><span>合う干支（相性）</span></li>
+          <li><span>13</span><span>貴人・家族</span></li>
         </ul>
         <ul class="toc-list">
-          <li><span>09</span><span>仕事</span></li>
-          <li><span>10</span><span>お金</span></li>
-          <li><span>11</span><span>人間関係</span></li>
-          <li><span>12–13</span><span>大運の流れ（10年ごとのテーマ）</span></li>
-          <li><span>14–25</span><span>2027年1月〜12月の月運（各月）</span></li>
-          <li><span>26</span><span>おわりに・読み方の範囲</span></li>
+          <li><span>14</span><span>人生の流れ・厄年</span></li>
+          <li><span>15</span><span>転換点地図（10年ごとの大運）</span></li>
+          <li><span>16</span><span>2027年の核心</span></li>
+          <li><span>17</span><span>2027年 月ごとの流れマップ</span></li>
+          <li><span>18–19</span><span>月ごとの暮らしの場面（1〜12月）</span></li>
+          <li><span>20</span><span>良い日カレンダー</span></li>
+          <li><span>21–22</span><span>暮らしの工夫（色・食事・休み方）</span></li>
+          <li><span>23</span><span>ご質問への答え（最大2件）</span></li>
+          <li><span>24</span><span>今年の一手（30日・90日アクション）</span></li>
+          <li><span>25</span><span>付録1 命式詳細表</span></li>
+          <li><span>26</span><span>付録2 用語辞典と計算の基準</span></li>
         </ul>
       </div>
 
       <div class="toc-month">
-        <b>2027年の月運（各月の構成）</b>
-        <p style="margin:4px 0 0;font-size:.9rem;color:#4C483F;">対象期間（節入り基準）／テーマ／四つの分野／命理学的な根拠／問い</p>
+        <b>2027年の月の流れ（各月の構成）</b>
+        <p style="margin:4px 0 0;font-size:.9rem;color:#4C483F;">対象期間（節入り基準）／テーマ／場面／星と点数の目安／一緒にいると良い人</p>
         <ul>
-          <li>仕事・学び</li>
-          <li>金運・暮らし</li>
-          <li>人間関係</li>
-          <li>心の整え方</li>
+          <li>進めたいこと</li>
+          <li>慎重にしたいこと</li>
+          <li>一緒にいると良い人</li>
+          <li>暮らしのヒント</li>
         </ul>
       </div>
 
@@ -433,7 +518,7 @@
 
       <ol class="steps">
         <li><b>ご注文・お支払い</b><br />Dodo Payments のチェックアウト画面でお支払いいただきます。ご注文完了後、ご登録のメールアドレスへ入力フォームのご案内をお送りします。</li>
-        <li><b>入力フォームにご記入</b><br />お名前（鑑定書に記載するお名前）・生年月日・出生時刻・出生地（都道府県のみでも結構です）をご入力ください。所用時間は3分ほどです。旧暦で生まれた方は、フォームで旧暦（韓国旧暦基準）と閏月の有無をお選びいただけます。</li>
+        <li><b>入力フォームにご記入</b><br />お名前（鑑定書に記載するお名前）・生年月日・出生時刻・出生地（市区町村または都道府県庁所在地）をご入力ください。所用時間は3分ほどです。旧暦で生まれた方は、フォームで旧暦（韓国旧暦基準）と閏月の有無をお選びいただけます。星座は生年月日から算出し、16タイプ（MBTI）・ご質問（最大2つ）・相性を見たいお相手の情報は、任意でご入力いただけます（16タイプが未入力の場合は命式から推定します）。</li>
         <li><b>確認・作成</b><br />ご記入いただいた内容とご注文を照合し、確認がとれてから、あなた専用の命式を計算して鑑定書を作成します。</li>
         <li><b>メールでお届け</b><br />入力フォームの送信後24時間以内に、鑑定書PDF（A4・全26ページ）を、ご入力のメールアドレス宛に添付してお送りします。</li>
       </ol>
@@ -457,8 +542,8 @@
 
       <div class="price-card" aria-label="価格">
         <div>
-          <p class="price-card__name">四柱推命 プレミアム鑑定書 2027</p>
-          <p class="price-card__sub">A4・全26ページ／PDF／日本語／お一人様ごとに作成／買い切り</p>
+          <p class="price-card__name">四柱ノート（SAJUNOTE） プレミアム鑑定書 2027</p>
+          <p class="price-card__sub">星座 × 四柱推命 × 16タイプの三層分析／A4・全26ページ／PDF／日本語／お一人様ごとに作成／買い切り</p>
         </div>
         <div class="price-card__amount">
           <strong>4,980円</strong>
@@ -473,12 +558,15 @@
         <li>表示価格は予告なく変更される場合があります。ご注文時点の価格が適用されます。</li>
       </ul>
 
-      <h3 class="serif">お申し込みについて</h3>
+      <h3 class="serif">お申し込みと入力フォーム</h3>
       <p style="font-size:.94rem;">
-        現在、決済ページの公開準備を進めています。公開後は、本ページの「お申し込み」ボタンから Dodo Payments のチェックアウトへお進みいただけます。
-        ご購入前のご質問や先行のお申し込みは、下記のメールアドレスまでお気軽にお問い合わせください。
+        お支払いは Dodo Payments のチェックアウトで完了します。決済が終わりましたら、下のボタンから鑑定書作成フォームへお進みください（ご注文番号の入力が必要です）。
+        決済ページは公開準備を進めており、公開前のご購入・ご相談はメールで承ります。
       </p>
-      <p><a class="btn btn--ghost" href="mailto:srp21@naver.com?subject=%E3%80%90%E5%9B%9B%E6%9F%B1%E6%8E%A8%E5%91%BD%20%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E9%91%91%E5%AE%9A%E6%9B%B8%202027%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">お問い合わせはこちら（srp21@naver.com）</a></p>
+      <p style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a class="btn btn--primary" href="./?channel=dodo">鑑定書作成フォームへ</a>
+        <a class="btn btn--ghost" href="mailto:srp21@naver.com?subject=%E3%80%90%E5%9B%9B%E6%9F%B1%E3%83%8E%E3%83%BC%E3%83%88%E3%80%91%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">お問い合わせ（srp21@naver.com）</a>
+      </p>
     </div>
   </section>
 
@@ -517,14 +605,14 @@
       <div class="section-head">
         <p class="section-kicker">Terms of Service</p>
         <h2 class="serif" id="terms-title">利用規約</h2>
-        <p class="section-lede">この利用規約は、当店が提供するデジタルコンテンツ「四柱推命 プレミアム鑑定書 2027」のご利用条件を定めるものです。</p>
+        <p class="section-lede">この利用規約は、当店が提供するデジタルコンテンツ「四柱ノート（SAJUNOTE） プレミアム鑑定書 2027」のご利用条件を定めるものです。</p>
       </div>
 
       <h3 class="serif">第1条（適用）</h3>
-      <p>本規約は、お客様が当店の提供する「四柱推命 プレミアム鑑定書 2027」（以下「本商品」）をご購入・ご利用いただく際の条件を定めるものです。お客様は、ご注文をもって本規約に同意したものとみなします。</p>
+      <p>本規約は、お客様が当店の提供する「四柱ノート（SAJUNOTE） プレミアム鑑定書 2027」（以下「本商品」）をご購入・ご利用いただく際の条件を定めるものです。お客様は、ご注文をもって本規約に同意したものとみなします。</p>
 
       <h3 class="serif">第2条（商品の内容）</h3>
-      <p>本商品は、お客様からご提供いただいたお名前・生年月日・出生時刻・出生地をもとに作成する、お一人様専用のデジタル鑑定書（日本語・A4・全26ページ・PDF）です。無形のデジタルコンテンツであり、実物の配送はありません。</p>
+      <p>本商品は、お客様からご提供いただいたお名前・生年月日・出生時刻・出生地（および任意でご提供いただく16タイプ・ご質問・お相手の情報）をもとに、星座・四柱推命・16タイプの三層分析で作成する、お一人様専用のデジタル鑑定書（日本語・A4・全26ページ・PDF）です。無形のデジタルコンテンツであり、実物の配送はありません。</p>
 
       <h3 class="serif">第3条（お申し込み・契約の成立）</h3>
       <p>お客様は Dodo Payments のチェックアウトを通じて本商品をお申し込みいただけます。決済が完了した時点で、本商品の販売契約が成立します。ご注文後、入力フォームのご案内をメールでお送りします。</p>
@@ -560,7 +648,7 @@
 
       <h3 class="serif">第9条（免責事項・読み方の範囲）</h3>
       <ol>
-        <li>本商品は、伝統的な命理学（四柱推命）の視点による読み物であり、<strong>娯楽（Entertainment only）と自己理解（自己省察）のためのコンテンツ</strong>です。未来の出来事や結果を保証・予言するものではありません。</li>
+        <li>本商品は、星座（西洋占星術）・四柱推命・16タイプ（MBTI）の視点による読み物であり、<strong>娯楽（Entertainment only）と自己理解（自己省察）のためのコンテンツ</strong>です。未来の出来事や結果を保証・予言するものではありません。16タイプ（MBTI）は性格類型の一つの見方であり、医学的・心理学的な診断ではありません。</li>
         <li>本商品は、医療・法律・投資・健康・福祉などの専門的な助言に代わるものではありません。健康・財産・人間関係など大切なご判断の際は、専門家の助言とあわせてご検討ください。</li>
         <li>本商品の命式計算は、天文データ（NASA JPL DE440s）に基づく計算エンジンで行い、文章の作成にはAIの支援を用いています。内容の正確性・完全性・特定目的への適合性について保証するものではなく、AIによる生成物が誤りを含む可能性があることをご了承ください。</li>
         <li>本商品の利用によりお客様に生じた損害について、当店は故意または重過失による場合を除き、責任を負いません。当店の責任が認められる場合でも、その上限はお客様が当店にお支払いいただいた金額とします。</li>
@@ -585,7 +673,7 @@
       <div class="section-head">
         <p class="section-kicker">Privacy Policy</p>
         <h2 class="serif" id="privacy-title">プライバシーポリシー</h2>
-        <p class="section-lede">当店（hikari-suimei）は、お客様の個人情報を以下のとおり取り扱います。</p>
+        <p class="section-lede">四柱ノート（SAJUNOTE）は、お客様の個人情報を以下のとおり取り扱います。</p>
       </div>
 
       <h3 class="serif">1. 取得する情報</h3>
@@ -593,7 +681,8 @@
         <li>お名前（鑑定書に記載するお名前）</li>
         <li>メールアドレス</li>
         <li>ご注文番号、ご注文内容、決済に関する情報（決済事業者 Dodo Payments から共有されるものを含む。当店がカード番号等の決済情報を保管することはありません）</li>
-        <li>生年月日（旧暦の場合はその旨および閏月の有無）、出生時刻（または不明の旨）、出生地（都道府県・市区町村）</li>
+        <li>生年月日（旧暦の場合はその旨および閏月の有無）、出生時刻（または不明の旨）、出生地（都道府県・市区町村、国外の場合は市区町村名など）</li>
+        <li>16タイプ（MBTI）、ご質問の内容、相性を見たいお相手の情報（いずれも任意のご入力）</li>
         <li>お問い合わせの内容</li>
         <li>本ページ・入力フォームの利用に伴い自動的に送信される技術情報（IPアドレス、ブラウザ情報、利用日時など）</li>
       </ul>
@@ -641,7 +730,7 @@
       <p>当店は、法令の変更やサービス内容の変更に応じて、本ポリシーを改定することがあります。改定後の内容は本ページに掲載した時点から適用されます。</p>
 
       <h3 class="serif">10. お問い合わせ窓口</h3>
-      <p>販売事業者：hikari-suimei<br />メールアドレス：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
+      <p>販売事業者：四柱ノート（SAJUNOTE）<br />メールアドレス：<a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
 
       <p style="margin-top:18px;font-size:.82rem;color:var(--muted);">制定日：2026年12月16日</p>
     </div>
@@ -659,7 +748,7 @@
         <span class="tag">Entertainment only</span>
         <h3 class="serif">娯楽と自己理解のための読み物です</h3>
         <p>
-          本鑑定書は、伝統的な命理学（四柱推命）の視点による読み方です。娯楽（Entertainment only）と自己理解（自己省察）のための読み物としてお楽しみください。
+          本鑑定書は、星座（西洋占星術）・四柱推命・16タイプ（MBTI）の三つの視点を重ねた読み方です。娯楽（Entertainment only）と自己理解（自己省察）のための読み物としてお楽しみください。
           健康・財産・人間関係などの結果を保証するものではなく、未来の出来事を予言するものでもありません。
           医療・法律・投資などの専門的な助言に代わるものではありませんので、大切なご判断の際は、専門家の助言とあわせてご活用ください。
         </p>
@@ -689,7 +778,7 @@
 
       <table class="legal-table">
         <tbody>
-          <tr><th>販売事業者</th><td>hikari-suimei（個人事業者）</td></tr>
+          <tr><th>販売事業者</th><td>四柱ノート（SAJUNOTE）（個人事業者）</td></tr>
           <tr><th>所在地・電話番号</th><td>ご請求があった場合、遅滞なく電子メールにて開示いたします。</td></tr>
           <tr><th>メールアドレス</th><td><a href="mailto:srp21@naver.com">srp21@naver.com</a></td></tr>
           <tr><th>販売URL</th><td>本ページ</td></tr>
@@ -723,7 +812,7 @@
 
 <footer class="footer">
   <div class="footer__inner">
-    <span>© 2026 hikari-suimei — 四柱推命 プレミアム鑑定書 2027</span>
+    <span>© 2026 四柱ノート（SAJUNOTE） — プレミアム鑑定書 2027</span>
     <span>
       <a href="#terms">利用規約</a> ・
       <a href="#privacy">プライバシーポリシー</a> ・
