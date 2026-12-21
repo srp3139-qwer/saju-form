@@ -177,7 +177,7 @@ input:disabled{background:#F0EBDF;color:#98927F}
       <p class="hero-sub">여백과 군더더기 없이 알차게,<br>결제 확인 후 24시간 이내 이메일 PDF 발송</p>
       <a class="cta" href="#apply">지금 신청하기 ↓</a>
       <ul class="hero-points">
-        <li>당근 채팅 결제</li>
+        <li>이메일 결제 안내</li>
         <li>24시간 내 PDF 발송</li>
         <li>개인정보 30일 삭제</li>
       </ul>
@@ -223,7 +223,7 @@ input:disabled{background:#F0EBDF;color:#98927F}
         <span class="step-no">STEP 2</span>
         <div class="step-body">
           <strong>이메일 결제 안내</strong>
-          <p>신청을 확인한 뒤 신청서에 적어 주신 이메일로 결제 방법을 안내드립니다.</p>
+          <p>신청을 확인한 뒤 신청서에 적어 주신 이메일로 결제 방법을 안내드립니다. 계좌이체와 카카오페이 송금 둘 다 가능해요.</p>
         </div>
       </li>
       <li>
@@ -265,13 +265,13 @@ input:disabled{background:#F0EBDF;color:#98927F}
     <div class="apply-head">
       <span class="eyebrow">APPLY</span>
       <h2 class="section-title" id="applyTitle">신청서 작성</h2>
-      <p class="apply-lead">작성해서 제출해 주시면 이메일로 결제 안내를 드립니다.</p>
+      <p class="apply-lead">작성해서 제출해 주시면 이메일로 계좌이체·카카오페이 송금 안내를 드립니다.</p>
     </div>
 
     <div class="done" id="doneScreen" role="status" aria-live="polite">
       <div class="mark" aria-hidden="true">✓</div>
       <h2>신청 접수 완료</h2>
-      <p class="done-lead">신청이 접수되었습니다! 이메일로 결제 안내를 드립니다. 메일이 보이지 않으면 스팸함도 확인해 주세요.</p>
+      <p class="done-lead">신청이 접수되었습니다! 이메일로 계좌이체·카카오페이 송금 안내를 드립니다.</p>
       <p>결제가 확인되면 <strong>24시간 이내</strong>에 신청서에 적어 주신 이메일로 PDF를 보내드립니다.</p>
       <p>메일이 보이지 않으면 스팸함도 함께 확인해 주세요.<br>문의: <a href="mailto:srp21@naver.com">srp21@naver.com</a></p>
     </div>
@@ -296,9 +296,9 @@ input:disabled{background:#F0EBDF;color:#98927F}
         </fieldset>
 
         <div class="field">
-          <label class="lbl" for="order_number">당근 닉네임 또는 주문번호<span class="req">필수</span></label>
-          <input type="text" id="order_number" name="order_number" required autocomplete="off" placeholder="예: 당근 닉네임 또는 주문번호">
-          <p class="hint">당근 채팅에 쓰시는 닉네임을 적어 주세요. 주문번호가 있으면 함께 적어 주셔도 좋습니다.</p>
+          <label class="lbl" for="order_number">입금자명 / 당근 닉네임<span class="req">필수</span></label>
+          <input type="text" id="order_number" name="order_number" required autocomplete="off" placeholder="예: 홍길동 (당근 이용 시 닉네임·주문번호)">
+          <p class="hint">계좌이체·카카오페이 송금 시 보내시는 분 이름(입금자명)을 적어 주세요. 당근에서 오셨다면 당근 닉네임이나 주문번호를 함께 적어 주셔도 좋습니다.</p>
         </div>
 
         <div class="field">
@@ -513,6 +513,11 @@ input:disabled{background:#F0EBDF;color:#98927F}
   syncTime();
   syncPlace();
 
+  function queryParam(name) {
+    try {
+      return (new URLSearchParams(window.location.search).get(name) || "").trim();
+    } catch (e) { return ""; }
+  }
   function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
   function checked(id) { var el = document.getElementById(id); return !!(el && el.checked); }
   function radioEl(name) { return form.querySelector('input[name="' + name + '"]:checked'); }
@@ -549,9 +554,13 @@ input:disabled{background:#F0EBDF;color:#98927F}
     var placeText = placeLabel();
     var submitted = new Date().toISOString();
     var mbti = val("mbti");
+    var channel = queryParam("channel") || "미지정";
+    var utmSource = queryParam("utm_source") || "미지정";
     var summary = {
       form_version: CONFIG.formVersion,
       submitted_at: submitted,
+      channel: channel,
+      utm_source: utmSource,
       product: product,
       product_label: productText,
       order_number: val("order_number").trim(),
@@ -585,7 +594,7 @@ input:disabled{background:#F0EBDF;color:#98927F}
       email: summary.email,
       botcheck: false,
       "신청 상품": productText,
-      "당근 닉네임/주문번호": summary.order_number,
+      "입금자명/당근 닉네임": summary.order_number,
       "이름": summary.name,
       "성별": genderText,
       "양력/음력": calendarText,
@@ -602,6 +611,8 @@ input:disabled{background:#F0EBDF;color:#98927F}
         + " / 전통 명리학 참고 자료·AI 활용 고지: " + (summary.consents.interpretation_scope ? "동의" : "미동의")
         + " / 맞춤 제작 환불 규정: " + (summary.consents.refund_policy ? "동의" : "미동의"),
       "접수 시각": nowKST(submitted),
+      "channel": summary.channel,
+      "utm_source": summary.utm_source,
       "폼 버전": summary.form_version,
       "입력 데이터(JSON)": JSON.stringify(summary)
     };
